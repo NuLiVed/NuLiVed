@@ -215,19 +215,6 @@ def skull(color, hole=BLUE):
             f'<polygon points="0,0.6 -1.3,3 1.3,3" fill="{BLUE}"/>')
 
 
-def mecha_head(NAVY, YEL, WHITE):
-    """Simple original helmet (a nod, not a copy): one crest blade, two short
-    horns, a navy forehead plate with a skull, and a single visor slit."""
-    return f'''<polygon points="-4,-30 0,-58 4,-30" fill="{YEL}"/>
-<polygon points="-16,-28 -38,-40 -22,-20" fill="{YEL}"/><polygon points="16,-28 38,-40 22,-20" fill="{YEL}"/>
-<polygon points="-28,-30 28,-30 36,-10 36,20 24,36 -24,36 -36,20 -36,-10" fill="{WHITE}"/>
-<polygon points="-13,-30 13,-30 10,-8 -10,-8" fill="{NAVY}"/>
-<g transform="translate(0,-18) scale(.36)">{skull(WHITE, NAVY)}</g>
-<polygon points="-28,-2 28,-2 25,7 -25,7" fill="#10151d"/>
-<path class="tip" d="M-18 2.5H18" stroke="#39d0c8" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M-10 18H10M-7 24H7" stroke="{NAVY}" stroke-width="2"/>'''
-
-
 # Faction marks: small original symbols, one per section header.
 def mark(kind):
     g = GOLD
@@ -246,7 +233,19 @@ def mark(kind):
     if kind == "cloud":      # a curled cloud
         return (f'<path d="M-14 6H12A6 6 0 0 0 10 -5A8 8 0 0 0 -4 -7A6 6 0 0 0 -14 6Z" fill="none" stroke="{g}" stroke-width="1.6"/>'
                 f'<path d="M-2 2a3 3 0 1 1 4 -3" fill="none" stroke="{g}" stroke-width="1.4"/>')
+    if kind == "skull":      # the hidden one
+        return f'<g transform="scale(.5)">{skull(g, INK)}</g>'
     return ""
+
+
+def watermark(kind, x, y, k, op=.14):
+    return f'<g transform="translate({x},{y}) scale({k})" opacity="{op}">{mark(kind)}</g>'
+
+
+def flecks(cx, cy):
+    """Ring-style paint flecks around a seal."""
+    pts = [(17, -12, 2), (21, -6, 1.2), (-16, 13, 1.6), (12, 17, 1), (-19, -9, 1.1)]
+    return "".join(f'<circle cx="{cx + dx}" cy="{cy + dy}" r="{r}" fill="{RED}"/>' for dx, dy, r in pts)
 
 
 # ── PANELS ─────────────────────────────────────────────────────────────────
@@ -266,14 +265,16 @@ def banner():
     splats = "".join(f'<circle cx="{x}" cy="{y}" r="{r}"/>' for x, y, r in
                      [(668, 30, 4), (690, 22, 2), (652, 48, 2.5), (82, 236, 3), (64, 246, 1.8), (704, 40, 1.5)])
     seal_x, seal_y = sx + sw - 52, sy + sh / 2
-    NAVY, YEL, WHITE = "#2e3a5c", "#f2b134", "#e9ecf1"
-    head = mecha_head(NAVY, YEL, WHITE)
+    marks = "".join(f'<g transform="translate({x},{y})" opacity=".75">{mark(k)}</g>' for k, x, y in
+                    [("index", 880, 92), ("thumb", 934, 92), ("ring", 880, 130),
+                     ("middle", 934, 130), ("cloud", 880, 168), ("skull", 934, 168)])
+    cells = "".join(f'<rect x="{x - 24}" y="{y - 16}" width="48" height="32" fill="none" stroke="{BLUE_L}" stroke-opacity=".18"/>'
+                    for x in (880, 934) for y in (92, 130, 168))
     css = (scramble_css(T, fd, hold, RED, DARK, TYPE, size) +
            f"@keyframes spin{{to{{transform:rotate(360deg)}}}}"
            f".ring{{transform-origin:{seal_x}px {seal_y}px;animation:spin 30s linear infinite}}"
            f"@keyframes drift{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-3px)}}}}"
-           f".slip{{animation:drift 6s ease-in-out infinite}}"
-           f"@keyframes tip{{0%,100%{{opacity:.5}}50%{{opacity:1}}}}.tip{{animation:tip 2.2s ease-in-out infinite}}")
+           f".slip{{animation:drift 6s ease-in-out infinite}}")
     body = f'''<rect width="{W}" height="{H}" fill="{INK}"/><rect width="{W}" height="{H}" fill="url(#grid)"/>
 <g stroke="{BLUE_L}" stroke-opacity=".35">{ticks}</g>
 <path d="M40 238H330" stroke="{BLUE_L}" stroke-opacity=".3"/><path d="M40 244H220" stroke="{BLUE_L}" stroke-opacity=".18"/>
@@ -299,7 +300,7 @@ def banner():
 <g fill="{BLUE_L}"><rect x="858" y="40" width="22" height="6" fill-opacity=".7"/><rect x="884" y="40" width="22" height="6" fill-opacity=".45"/>
 <rect x="910" y="40" width="22" height="6" fill-opacity=".25"/><rect x="936" y="40" width="22" height="6" fill="{RED}"/></g>
 <path d="M858 56H958M858 62H930" stroke="{BLUE_L}" stroke-opacity=".3"/>
-<g transform="translate(902,128)">{head}</g>'''
+{cells}{marks}'''
     return svg(W, H, body, NAME.title(), css=css)
 
 
@@ -355,7 +356,7 @@ def about():
         if i < len(ABOUT) - 1:
             rows.append(f'<path d="M44 {y + row - 6}H{W - 44}" stroke="{PAPER3}" stroke-dasharray="2 4"/>')
     body = (paper(4, 8, W - 8, H - 18) + f'<path d="M204 26V{H - 24}" stroke="{BLUE}" stroke-opacity=".35"/>'
-            + "".join(rows) + slash_mark(W - 70, H - 34))
+            + "".join(rows) + watermark("thumb", W - 110, H / 2, 3.2))
     return svg(W, H, body, "About. " + "; ".join(f"{k.title()}: {v}" for k, v in ABOUT))
 
 
@@ -373,7 +374,7 @@ def skills():
         for n, title, ch_svg in cards[r * 3:r * 3 + 3]:
             x = 4 + (n % 3) * (cw + gap)
             out.append(f'<g transform="translate({x},{y})">{paper(0, 0, cw, rh)}'
-                       f'{wax(34, 30, n + 1)}'
+                       f'{flecks(34, 30)}{wax(34, 30, n + 1)}'
                        f'<text x="58" y="37" font-family="{SERIF}" font-size="20" fill="{DARK}">{esc(title)}</text>'
                        f'<path d="M22 54H{cw - 22}" stroke="{PAPER3}" stroke-dasharray="2 4"/>'
                        f'{ch_svg}{slash_mark(cw - 56, rh - 22)}</g>')
@@ -382,7 +383,7 @@ def skills():
     return svg(W, H, "".join(out), "Skills. " + names)
 
 
-def project(p, idx):
+def project(p, idx, kind):
     W, pad = 1000, 60
     desc = wrap(p["desc"], 104)
     part = wrap(p.get("part", ""), 98) if p.get("part") else []
@@ -414,11 +415,12 @@ def project(p, idx):
             f'<text x="{pad}" y="{70}" font-family="{MONO}" font-size="13" fill="{BLUE}">{esc(p["sub"])}</text>'
             f'<text x="{W - 40}" y="{H - 18}" text-anchor="end" font-family="{TYPE}" font-size="13" font-weight="700" fill="{PAPER3}">No. {idx:02d}</text>')
     label = f'{p["title"]}. {p["sub"]}. {p["desc"]} {("My part: " + p["part"]) if p.get("part") else ""} Stack: {", ".join(p["tags"])}.'
+    nod = watermark(kind, W - 92, H / 2 + 14, 2.8, .16)
     spine = (f'<polygon points="4,6 26,6 26,{H - 8} 14,{H - 8} 4,{H - 18}" fill="{DARK}"/>'
              f'<polygon points="15,20 20,26 15,32 10,26" fill="{GOLD}"/>'
              f'<polygon points="15,{H - 34} 20,{H - 28} 15,{H - 22} 10,{H - 28}" fill="{GOLD}"/>'
              f'<path d="M15 40V{H - 42}" stroke="{GOLD}" stroke-opacity=".35" stroke-dasharray="2 5"/>')
-    return svg(W, H, paper(4, 6, W - 8, H - 14) + spine + head + corner + "".join(body) + slash_mark(W - 150, H - 30), label)
+    return svg(W, H, paper(4, 6, W - 8, H - 14) + spine + head + corner + "".join(body) + nod, label)
 
 
 def footer():
@@ -438,7 +440,8 @@ if __name__ == "__main__":
     jobs = [("banner", banner), ("scramble", subtitle), ("about", about), ("skills", skills), ("footer", footer)]
     jobs += [(f"hdr-{w.lower().replace(' ', '-')}", lambda w=w: header(w, ROMAN[w], MARK[w])) for w in ["ACTIVITY", "ABOUT", "SKILLS", "PROJECTS", "EARLIER WORK"]]
     jobs += [(f, lambda l=l, v=v: button(l, v)) for f, l, v in CONTACT]
-    jobs += [(p["file"], lambda p=p, i=i: project(p, i)) for i, p in enumerate(PROJECTS + EARLIER, 1)]
+    jobs += [(p["file"], lambda p=p, i=i: project(p, i, "middle")) for i, p in enumerate(PROJECTS, 1)]
+    jobs += [(p["file"], lambda p=p, i=i: project(p, i, "cloud")) for i, p in enumerate(EARLIER, len(PROJECTS) + 1)]
     for name, fn in jobs:
         (OUT / f"{name}.svg").write_text(fn(), encoding="utf-8", newline="\n")
     print(len(jobs), "panels written to", OUT)
