@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450" role="img" aria-label="Armament loadout. Hardware and firmware: C, C++, Arduino, ESP32, Raspberry Pi 5, systemd. Vision and edge AI: Python, OpenCV, YOLO, ONNX, Roboflow. Backend: FastAPI, ASP.NET Core, EF Core, Identity, SignalR, Rust. Data: PostgreSQL, SQL Server, SQLite. Frontend and apps: TypeScript, JavaScript, React Native with Expo, Tkinter. Ops: Git, GitHub Actions, Docker, Nginx, Linux, DigitalOcean, Tailscale.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14100f"/>
+      <stop offset="1" stop-color="#0a0d15"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1416"/>
+      <stop offset="1" stop-color="#10131c"/>
+    </linearGradient>
+    <pattern id="hazard" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="12" fill="#c9a227"/>
+      <rect x="6" width="6" height="12" fill="#14100f"/>
+    </pattern>
+    <symbol id="slot" viewBox="0 0 300 160">
+      <polygon points="0,0 284,0 300,16 300,160 16,160 0,144" fill="url(#card)" stroke="#c9a227" stroke-opacity=".45"/>
+      <rect x="0" y="0" width="4" height="144" fill="#b3001b"/>
+      <path d="M18 60 H282" stroke="#e8dcc0" stroke-opacity=".15"/>
+      <rect x="238" y="146" width="48" height="6" fill="url(#hazard)" opacity=".7"/>
+    </symbol>
+  </defs>
+  <style>
+    .mono{font-family:Consolas,'Courier New',monospace}
+    .serif{font-family:Georgia,'Times New Roman',serif}
+    .no{font-size:11px;fill:#c9a227;letter-spacing:3px}
+    .ttl{font-size:19px;fill:#e8dcc0;letter-spacing:1px}
+    .it{font-size:14px;fill:#c9ced9}
+    .bul{fill:#b3001b}
+  </style>
+
+  <polygon points="20,0 1000,0 1000,430 980,450 0,450 0,20" fill="url(#bg)"/>
+
+  <!-- title strip -->
+  <polygon points="25,18 420,18 440,38 420,58 25,58" fill="#b3001b"/>
+  <text x="42" y="45" class="serif" font-size="22" fill="#f3ead6" letter-spacing="3">ARMAMENT LOADOUT</text>
+  <path d="M450 38 H975" stroke="#c9a227" stroke-opacity=".5"/>
+  <text x="975" y="30" class="mono" font-size="11" fill="#8a94a6" text-anchor="end" letter-spacing="2">6 SLOTS · ALL SYSTEMS NOMINAL</text>
+
+  <!-- row 1 -->
+  <g transform="translate(25,78)">
+    <use href="#slot" width="300" height="160"/>
+    <text x="18" y="24" class="mono no">SLOT 01</text>
+    <text x="18" y="48" class="serif ttl">Hardware &amp; Firmware</text>
+    <text x="18" y="86" class="mono it"><tspan class="bul">▸ </tspan>C / C++ · Arduino</text>
+    <text x="18" y="110" class="mono it"><tspan class="bul">▸ </tspan>ESP32 · Raspberry Pi 5</text>
+    <text x="18" y="134" class="mono it"><tspan class="bul">▸ </tspan>Linux systemd services</text>
+  </g>
+  <g transform="translate(350,78)">
+    <use href="#slot" width="300" height="160"/>
+    <text x="18" y="24" class="mono no">SLOT 02</text>
+    <text x="18" y="48" class="serif ttl">Vision &amp; Edge AI</text>
+    <text x="18" y="86" class="mono it"><tspan class="bul">▸ </tspan>Python · OpenCV</text>
+    <text x="18" y="110" class="mono it"><tspan class="bul">▸ </tspan>YOLO (Ultralytics) · ONNX</text>
+    <text x="18" y="134" class="mono it"><tspan class="bul">▸ </tspan>Roboflow datasets</text>
+  </g>
+  <g transform="translate(675,78)">
+    <use href="#slot" width="300" height="160"/>
+    <text x="18" y="24" class="mono no">SLOT 03</text>
+    <text x="18" y="48" class="serif ttl">Backend</text>
+    <text x="18" y="86" class="mono it"><tspan class="bul">▸ </tspan>Python FastAPI</text>
+    <text x="18" y="110" class="mono it"><tspan class="bul">▸ </tspan>C# ASP.NET Core · EF Core</text>
+    <text x="18" y="134" class="mono it"><tspan class="bul">▸ </tspan>Identity · SignalR · Rust</text>
+  </g>
+
+  <!-- row 2 -->
+  <g transform="translate(25,258)">
+    <use href="#slot" width="300" height="160"/>
+    <text x="18" y="24" class="mono no">SLOT 04</text>
+    <text x="18" y="48" class="serif ttl">Data</text>
+    <text x="18" y="86" class="mono it"><tspan class="bul">▸ </tspan>PostgreSQL</text>
+    <text x="18" y="110" class="mono it"><tspan class="bul">▸ </tspan>SQL Server</text>
+    <text x="18" y="134" class="mono it"><tspan class="bul">▸ </tspan>SQLite</text>
+  </g>
+  <g transform="translate(350,258)">
+    <use href="#slot" width="300" height="160"/>
+    <text x="18" y="24" class="mono no">SLOT 05</text>
+    <text x="18" y="48" class="serif ttl">Frontend &amp; Apps</text>
+    <text x="18" y="86" class="mono it"><tspan class="bul">▸ </tspan>TypeScript · JavaScript</text>
+    <text x="18" y="110" class="mono it"><tspan class="bul">▸ </tspan>React Native (Expo)</text>
+    <text x="18" y="134" class="mono it"><tspan class="bul">▸ </tspan>Python Tkinter</text>
+  </g>
+  <g transform="translate(675,258)">
+    <use href="#slot" width="300" height="160"/>
+    <text x="18" y="24" class="mono no">SLOT 06</text>
+    <text x="18" y="48" class="serif ttl">Ops</text>
+    <text x="18" y="86" class="mono it"><tspan class="bul">▸ </tspan>Git · GitHub Actions</text>
+    <text x="18" y="110" class="mono it"><tspan class="bul">▸ </tspan>Docker · Nginx · Linux</text>
+    <text x="18" y="134" class="mono it"><tspan class="bul">▸ </tspan>DigitalOcean · Tailscale</text>
+  </g>
+</svg>
