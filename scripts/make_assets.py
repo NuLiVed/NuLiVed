@@ -215,6 +215,34 @@ def skull(color):
             f'<polygon points="0,0.6 -1.3,3 1.3,3" fill="{BLUE}"/>')
 
 
+def mecha_head(NAVY, YEL, WHITE, GREY):
+    """Original mecha helmet (a nod, not a copy): single crest blade with swept
+    side horns, navy forehead plate with a skull and crossbones, one-slit visor."""
+    sk = (f'<g transform="translate(0,-21) scale(.42)">'
+          + "".join(f'<g transform="rotate({a})"><path d="M-15 0H15" stroke="{WHITE}" stroke-width="4" stroke-linecap="round"/>'
+                    + "".join(f'<circle cx="{x}" cy="{y}" r="2.6" fill="{WHITE}"/>' for x in (-16, 16) for y in (-2, 2)) + "</g>"
+                    for a in (38, -38))
+          + f'<circle cx="0" cy="-3" r="9" fill="{WHITE}"/><rect x="-5.5" y="2" width="11" height="7" rx="2" fill="{WHITE}"/>'
+            f'<circle cx="-3.6" cy="-3" r="2.5" fill="{NAVY}"/><circle cx="3.6" cy="-3" r="2.5" fill="{NAVY}"/>'
+            f'<polygon points="0,0.6 -1.3,3 1.3,3" fill="{NAVY}"/></g>')
+    return f'''<path d="M33 -22L44 -58" stroke="{GREY}" stroke-width="2"/>
+<polygon points="-5,-30 0,-66 5,-30" fill="{YEL}" stroke="#b9801a" stroke-width=".8"/>
+<polygon points="-18,-30 -48,-42 -24,-22" fill="{YEL}" stroke="#b9801a" stroke-width=".8"/>
+<polygon points="18,-30 48,-42 24,-22" fill="{YEL}" stroke="#b9801a" stroke-width=".8"/>
+<polygon points="-30,-32 30,-32 40,-12 40,22 28,40 -28,40 -40,22 -40,-12" fill="{WHITE}" stroke="#8a909c" stroke-width="1"/>
+<polygon points="0,-32 30,-32 40,-12 40,22 28,40 0,40" fill="{GREY}" fill-opacity=".45"/>
+<polygon points="-15,-34 15,-34 12,-6 -12,-6" fill="{NAVY}" stroke="#1c2440" stroke-width="1"/>
+{sk}
+<polygon points="-31,-2 31,-2 27,8 -27,8" fill="#10151d"/>
+<path d="M-22 3H22" stroke="#39d0c8" stroke-width="2.4" stroke-linecap="round"/>
+<path class="tip" d="M-22 3H22" stroke="#9ff5ee" stroke-width="1" stroke-linecap="round"/>
+<polygon points="-22,11 22,11 16,34 -16,34" fill="{WHITE}" stroke="#8a909c" stroke-width=".8"/>
+<path d="M-12 18H12M-10 23H10M-8 28H8" stroke="#5a606c" stroke-width="1.4"/>
+<rect x="-39" y="-2" width="7" height="20" fill="{NAVY}"/><rect x="32" y="-2" width="7" height="20" fill="{NAVY}"/>
+<path d="M-37 2V14M-34 2V14M34 2V14M37 2V14" stroke="#7d8aa8" stroke-width=".8"/>
+<path d="M-38 -14L-22 -24M38 -14L22 -24" stroke="{RED}" stroke-width="1.6"/>'''
+
+
 # ── PANELS ─────────────────────────────────────────────────────────────────
 def banner():
     W, H = 1000, 260
@@ -232,11 +260,15 @@ def banner():
     splats = "".join(f'<circle cx="{x}" cy="{y}" r="{r}"/>' for x, y, r in
                      [(668, 30, 4), (690, 22, 2), (652, 48, 2.5), (82, 236, 3), (64, 246, 1.8), (704, 40, 1.5)])
     seal_x, seal_y = sx + sw - 52, sy + sh / 2
-    # glimpse: X-shaped thruster fins peeking out from behind the slips
-    glimpse = "".join(
-        f'<g transform="rotate({a})"><polygon points="-12,-30 12,-30 8,-118 0,-132 -8,-118" fill="#18202c" stroke="{BLUE_L}" stroke-opacity=".35"/>'
-        f'<path d="M0 -40V-112" stroke="{BLUE_L}" stroke-opacity=".18"/>'
-        f'<rect class="tip" x="-4" y="-132" width="8" height="7" fill="{RED}"/></g>' for a in (52, 128, 232, 308))
+    # X thrusters behind the head: navy fins, white edge, yellow nozzles
+    NAVY, YEL, WHITE, GREY = "#2e3a5c", "#f2b134", "#e9ecf1", "#b9bec8"
+    fin = "-9,-26 9,-26 7,-70 0,-80 -7,-70"
+    thrusters = "".join(
+        f'<g transform="rotate({a})"><polygon points="{fin}" fill="{NAVY}" stroke="{WHITE}" stroke-opacity=".55"/>'
+        f'<path d="M-3 -32V-66" stroke="{WHITE}" stroke-opacity=".25"/>'
+        f'<rect x="-6" y="-84" width="12" height="7" fill="{YEL}"/><rect class="tip" x="-4" y="-90" width="8" height="5" fill="{RED}"/></g>'
+        for a in (50, 130, 230, 310))
+    head = mecha_head(NAVY, YEL, WHITE, GREY)
     css = (scramble_css(T, fd, hold, RED, DARK, TYPE, size) +
            f"@keyframes spin{{to{{transform:rotate(360deg)}}}}"
            f".ring{{transform-origin:{seal_x}px {seal_y}px;animation:spin 30s linear infinite}}"
@@ -250,7 +282,7 @@ def banner():
 <path d="M70 250 C200 200 420 110 700 18 L716 26 C470 120 250 214 92 258 Z" fill="{RED}" opacity=".9"/>
 <path d="M120 252 C300 190 480 120 640 62 L646 68 C500 128 320 198 132 256 Z" fill="{RED}" opacity=".45"/>
 <g fill="{RED}" opacity=".85">{splats}</g>
-<g transform="translate(790,132)" opacity=".55">{glimpse}</g>
+<g transform="translate(902,128)">{thrusters}</g>
 <g class="slip">
 <rect x="{sx + 30}" y="{sy - 6}" width="{sw}" height="{sh}" fill="{PAPER3}" transform="rotate(4 {cx} {cy})"/>
 <rect x="{sx + 14}" y="{sy - 2}" width="{sw}" height="{sh}" fill="{PAPER2}" transform="rotate(-5 {cx} {cy})"/>
@@ -268,7 +300,8 @@ def banner():
 <g fill="{BLUE_L}" fill-opacity=".6">{"".join(bars)}</g>
 <g fill="{BLUE_L}"><rect x="858" y="40" width="22" height="6" fill-opacity=".7"/><rect x="884" y="40" width="22" height="6" fill-opacity=".45"/>
 <rect x="910" y="40" width="22" height="6" fill-opacity=".25"/><rect x="936" y="40" width="22" height="6" fill="{RED}"/></g>
-<path d="M858 56H958M858 62H930" stroke="{BLUE_L}" stroke-opacity=".3"/>'''
+<path d="M858 56H958M858 62H930" stroke="{BLUE_L}" stroke-opacity=".3"/>
+<g transform="translate(902,128)">{head}</g>'''
     return svg(W, H, body, NAME.title(), css=css)
 
 
