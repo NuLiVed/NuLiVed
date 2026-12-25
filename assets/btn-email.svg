@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="307" height="40" viewBox="0 0 307 40" role="img" aria-label="EMAIL: caster.orticio@gmail.com">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/>
+  <feColorMatrix values="0 0 0 0 .1  0 0 0 0 .09  0 0 0 0 .07  0 0 0 .16 0"/>
+  <feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="shadow" x="-5%" y="-10%" width="110%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".35"/></filter>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+  <path d="M20 0H0V20" fill="none" stroke="#8fb0cc" stroke-opacity=".06"/></pattern></defs>
+<style></style>
+<polygon points="0,0 61.2,0 71.2,40 0,40" fill="#b3001b"/>
+<text x="12" y="25" font-family="Consolas,'SF Mono',Menlo,monospace" font-size="12" font-weight="700" fill="#ebe6da" letter-spacing="2">EMAIL</text>
+<polygon points="65.2,0 307,0 307,40 75.2,40" fill="#ebe6da"/>
+<rect x="65.2" y="0" width="241.8" height="40" fill="#ebe6da" filter="url(#grain)"/>
+<rect x="303" y="0" width="4" height="40" fill="#5d7f9e"/>
+<text x="83.2" y="26" font-family="Consolas,'SF Mono',Menlo,monospace" font-size="14" font-weight="700" fill="#1c1e24">caster.orticio@gmail.com</text>
+</svg>

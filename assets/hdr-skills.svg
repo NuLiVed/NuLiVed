@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="56" viewBox="0 0 1000 56" role="img" aria-label="Skills">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/>
+  <feColorMatrix values="0 0 0 0 .1  0 0 0 0 .09  0 0 0 0 .07  0 0 0 .16 0"/>
+  <feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="shadow" x="-5%" y="-10%" width="110%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".35"/></filter>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+  <path d="M20 0H0V20" fill="none" stroke="#8fb0cc" stroke-opacity=".06"/></pattern></defs>
+<style></style>
+<path d="M4 46 C67.60000000000001 40 135.20000000000002 30 209.0 14 L213.0 22 C135.20000000000002 38 67.60000000000001 48 8 54 Z" fill="#b3001b"/>
+<polygon points="0,6 169.0,6 183.0,20 169.0,40 0,40" fill="#1c1e24"/>
+<rect x="0" y="6" width="5" height="34" fill="#5d7f9e"/>
+<text x="22" y="31" font-family="Georgia,'Times New Roman',serif" font-size="22" fill="#ebe6da" letter-spacing="4">SKILLS</text>
+<path d="M193.0 30H1000" stroke="#5d7f9e" stroke-opacity=".6"/>
+<g stroke="#5d7f9e" stroke-opacity=".6"><path d="M209 30V34"/><path d="M229 30V34"/><path d="M249 30V34"/><path d="M269 30V34"/><path d="M289 30V34"/><path d="M309 30V34"/><path d="M329 30V34"/><path d="M349 30V34"/><path d="M369 30V34"/><path d="M389 30V34"/><path d="M409 30V34"/><path d="M429 30V34"/><path d="M449 30V34"/><path d="M469 30V34"/><path d="M489 30V34"/><path d="M509 30V34"/><path d="M529 30V34"/><path d="M549 30V34"/><path d="M569 30V34"/><path d="M589 30V34"/><path d="M609 30V34"/><path d="M629 30V34"/><path d="M649 30V34"/><path d="M669 30V34"/><path d="M689 30V34"/><path d="M709 30V34"/><path d="M729 30V34"/><path d="M749 30V34"/><path d="M769 30V34"/><path d="M789 30V34"/><path d="M809 30V34"/><path d="M829 30V34"/><path d="M849 30V34"/><path d="M869 30V34"/><path d="M889 30V34"/></g>
+<rect x="920" y="20" width="18" height="5" fill="#5d7f9e" fill-opacity=".7"/><rect x="942" y="20" width="18" height="5" fill="#5d7f9e" fill-opacity=".4"/>
+<rect x="964" y="20" width="18" height="5" fill="#b3001b"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="70" viewBox="0 0 1000 70" role="img" aria-label="Building the future, one sensor and one line of code at a time. Also contributing to private team projects in web development and Rust tooling.">
+<defs>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/>
+  <feColorMatrix values="0 0 0 0 .1  0 0 0 0 .09  0 0 0 0 .07  0 0 0 .16 0"/>
+  <feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="shadow" x="-5%" y="-10%" width="110%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".35"/></filter>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+  <path d="M20 0H0V20" fill="none" stroke="#8fb0cc" stroke-opacity=".06"/></pattern></defs>
+<style></style>
+<path d="M380 14H620" stroke="#5d7f9e" stroke-opacity=".5"/>
+<path d="M488 18 C496 14 504 12 512 10 L513 13 C505 15 497 17 489 21 Z" fill="#b3001b"/>
+<text x="500" y="42" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="17" fill="#5d7f9e">“Building the future, one sensor and one line of code at a time.”</text>
+<text x="500" y="62" text-anchor="middle" font-family="Consolas,'SF Mono',Menlo,monospace" font-size="11" fill="#5d7f9e" fill-opacity=".8">Also contributing to private team projects in web development and Rust tooling.</text>
+</svg>
