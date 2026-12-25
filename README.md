@@ -4,8 +4,8 @@
 
 <img src="assets/scramble.svg" width="100%" alt="ESP32 > Raspberry Pi > Cloud > App. I build the circuit, the model and the app. Embedded / Edge AI / Full-Stack." />
 
-[![Email](https://img.shields.io/badge/EMAIL-caster.orticio%40gmail.com-b3001b?style=for-the-badge&labelColor=14100f)](mailto:caster.orticio@gmail.com)
-[![Case study](https://img.shields.io/badge/CASE_STUDY-DALLOH-c9a227?style=for-the-badge&labelColor=14100f)](https://github.com/NuLiVed/DALLOH-Workforce-Platform-WebApp)
+[![Email](https://img.shields.io/badge/EMAIL-caster.orticio%40gmail.com-b3001b?style=for-the-badge&labelColor=0f1013)](mailto:caster.orticio@gmail.com)
+[![Case study](https://img.shields.io/badge/CASE_STUDY-DALLOH-5d7f9e?style=for-the-badge&labelColor=0f1013)](https://github.com/NuLiVed/DALLOH-Workforce-Platform-WebApp)
 
 </div>
 
@@ -72,7 +72,7 @@ Turns digital text into physical Braille characters in real time with Arduino bo
 ### ◆ ACTIVITY
 
 <p align="left">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=NuLiVed&bg_color=14100f&color=e8dcc0&title_color=c9a227&line=b3001b&point=c9a227&area=true&area_color=b3001b&hide_border=true" width="100%" />
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=NuLiVed&bg_color=0f1013&color=ebe6da&title_color=8fb0cc&line=8fb0cc&point=b3001b&area=true&area_color=5d7f9e&hide_border=true" width="100%" />
 </p>
 
 <div align="center">

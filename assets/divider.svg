@@ -1,13 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="24" viewBox="0 0 1000 24" role="presentation">
-  <defs>
-    <pattern id="hazard" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <rect width="5" height="10" fill="#b3001b"/>
-      <rect x="5" width="5" height="10" fill="none"/>
-    </pattern>
-  </defs>
-  <rect x="0" y="8" width="60" height="8" fill="url(#hazard)"/>
-  <rect x="940" y="8" width="60" height="8" fill="url(#hazard)"/>
-  <path d="M70 12 H470 M530 12 H930" stroke="#c9a227" stroke-opacity=".55" stroke-width="1.5"/>
-  <path d="M470 12 L480 6 M470 12 L480 18 M530 12 L520 6 M530 12 L520 18" stroke="#c9a227" stroke-opacity=".55" stroke-width="1.5"/>
-  <polygon points="500,2 510,12 500,22 490,12" fill="#b3001b" stroke="#c9a227" stroke-width="1.5"/>
+<path d="M0 12H440M560 12H1000" stroke="#8fb0cc" stroke-opacity=".4"/>
+<g stroke="#8fb0cc" stroke-opacity=".4"><path d="M0 8V16"/><path d="M40 8V16"/><path d="M80 8V16"/><path d="M120 8V16"/><path d="M160 8V16"/><path d="M200 8V16"/><path d="M240 8V16"/><path d="M280 8V16"/><path d="M320 8V16"/><path d="M360 8V16"/><path d="M400 8V16"/><path d="M440 8V16"/><path d="M560 8V16"/><path d="M600 8V16"/><path d="M640 8V16"/><path d="M680 8V16"/><path d="M720 8V16"/><path d="M760 8V16"/><path d="M800 8V16"/><path d="M840 8V16"/><path d="M880 8V16"/><path d="M920 8V16"/><path d="M960 8V16"/><path d="M1000 8V16"/></g>
+<path d="M452 20 C480 12 510 6 548 2 L550 6 C514 10 484 16 456 23 Z" fill="#b3001b"/>
+<rect x="494" y="9" width="12" height="6" fill="#ebe6da"/>
 </svg>

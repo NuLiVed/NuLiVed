@@ -1,80 +1,247 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" viewBox="0 0 1000 280" role="img" aria-label="Caster Jarette Orticio (NuLi), Computer Engineering student. Embedded systems, edge AI, full-stack. Antipolo / Pasig City, Philippines.">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#17100f"/>
-      <stop offset="1" stop-color="#0a0d15"/>
-    </linearGradient>
-    <pattern id="hazard" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <rect width="7" height="14" fill="#b3001b"/>
-      <rect x="7" width="7" height="14" fill="#1c0a0b"/>
-    </pattern>
-    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M24 0H0V24" fill="none" stroke="#c9a227" stroke-opacity=".07"/>
-    </pattern>
-    <clipPath id="frame">
-      <polygon points="30,10 970,10 990,30 990,250 970,270 30,270 10,250 10,30"/>
-    </clipPath>
-  </defs>
-  <style>
-    .mono{font-family:Consolas,'Courier New',monospace}
-    .serif{font-family:Georgia,'Times New Roman',serif}
-    @keyframes scan{from{transform:translateY(0)}to{transform:translateY(260px)}}
-    .scan{animation:scan 5s linear infinite}
-    @keyframes spin{to{transform:rotate(360deg)}}
-    .spin{transform-origin:860px 140px;animation:spin 24s linear infinite}
-    .spin-r{transform-origin:860px 140px;animation:spin 36s linear infinite reverse}
-  </style>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260" role="img" aria-label="Caster Jarette Orticio">
+<defs>
+<pattern id="grids" width="20" height="20" patternUnits="userSpaceOnUse">
+  <path d="M20 0H0V20" fill="none" stroke="#8fb0cc" stroke-opacity=".05"/></pattern>
+<pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse">
+  <rect width="100" height="100" fill="url(#grids)"/>
+  <path d="M100 0H0V100" fill="none" stroke="#8fb0cc" stroke-opacity=".12"/></pattern>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/>
+  <feColorMatrix values="0 0 0 0 .1  0 0 0 0 .09  0 0 0 0 .07  0 0 0 .18 0"/>
+  <feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="shadow" x="-10%" y="-20%" width="120%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity=".55"/></filter>
+</defs>
+<style>
+.g,.k{font-family:'Courier New',Courier,Consolas,monospace;font-size:38px;font-weight:700;opacity:0;
+  animation-iteration-count:infinite;animation-duration:12.00s;animation-timing-function:steps(1,end)}
+.g{fill:#b3001b;animation-name:g}
+.k{fill:#1c1e24;animation-name:k}
+@keyframes g{0%{opacity:1}0.500%{opacity:0}100%{opacity:0}}
+@keyframes k{0%{opacity:1}83.333%{opacity:0}100%{opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ring{transform-origin:758px 132.0px;animation:spin 30s linear infinite}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.slip{animation:drift 6s ease-in-out infinite}
+</style>
 
-  <!-- frame -->
-  <polygon points="30,10 970,10 990,30 990,250 970,270 30,270 10,250 10,30" fill="url(#bg)"/>
-  <g clip-path="url(#frame)">
-    <rect width="1000" height="280" fill="url(#grid)"/>
-    <rect class="scan" x="0" y="10" width="1000" height="2" fill="#c9a227" opacity=".18"/>
-    <!-- hazard band, left -->
-    <rect x="10" y="10" width="22" height="260" fill="url(#hazard)" opacity=".9"/>
+<rect width="1000" height="260" fill="#0f1013"/>
+<rect width="1000" height="260" fill="url(#grid)"/>
+<g stroke="#8fb0cc" stroke-opacity=".35"><path d="M40 14V20"/><path d="M60 14V20"/><path d="M80 14V20"/><path d="M100 14V26"/><path d="M120 14V20"/><path d="M140 14V20"/><path d="M160 14V20"/><path d="M180 14V20"/><path d="M200 14V26"/><path d="M220 14V20"/><path d="M240 14V20"/><path d="M260 14V20"/><path d="M280 14V20"/><path d="M300 14V26"/><path d="M320 14V20"/><path d="M340 14V20"/><path d="M360 14V20"/><path d="M380 14V20"/><path d="M400 14V26"/><path d="M420 14V20"/><path d="M440 14V20"/><path d="M460 14V20"/><path d="M480 14V20"/><path d="M500 14V26"/><path d="M520 14V20"/><path d="M540 14V20"/><path d="M560 14V20"/><path d="M580 14V20"/><path d="M600 14V26"/><path d="M620 14V20"/><path d="M640 14V20"/><path d="M660 14V20"/><path d="M680 14V20"/><path d="M700 14V26"/><path d="M720 14V20"/><path d="M740 14V20"/><path d="M760 14V20"/><path d="M780 14V20"/><path d="M800 14V26"/><path d="M820 14V20"/><path d="M840 14V20"/><path d="M860 14V20"/><path d="M880 14V20"/><path d="M900 14V26"/><path d="M920 14V20"/><path d="M940 14V20"/><path d="M960 14V20"/></g>
+<path d="M40 238H330" stroke="#8fb0cc" stroke-opacity=".3"/>
+<path d="M40 244H220" stroke="#8fb0cc" stroke-opacity=".18"/>
+<path d="M12 30V8H34 M966 8H988V30 M988 230V252H966 M34 252H12V230" fill="none" stroke="#c9a227" stroke-width="2"/>
+
+<!-- red brush slash (Limbus) -->
+<path d="M70 250 C200 200 420 110 700 18 L716 26 C470 120 250 214 92 258 Z" fill="#b3001b" opacity=".9"/>
+<path d="M120 252 C300 190 480 120 640 62 L646 68 C500 128 320 198 132 256 Z" fill="#b3001b" opacity=".45"/>
+<g fill="#b3001b" opacity=".85"><circle cx="668" cy="30" r="4"/><circle cx="690" cy="22" r="2"/><circle cx="652" cy="48" r="2.5"/><circle cx="82" cy="236" r="3"/><circle cx="64" cy="246" r="1.8"/><circle cx="704" cy="40" r="1.5"/></g>
+
+<!-- stacked slips (Index prescripts) -->
+<g class="slip">
+<rect x="140" y="66" width="700" height="120" fill="#aaa393" transform="rotate(4 460.0 132.0)"/>
+<rect x="124" y="70" width="700" height="120" fill="#cfc8b8" transform="rotate(-5 460.0 132.0)"/>
+<g transform="rotate(-1.5 460.0 132.0)" filter="url(#shadow)">
+  <rect x="110" y="72" width="700" height="120" fill="#ebe6da"/>
+  <rect x="110" y="72" width="700" height="120" filter="url(#grain)" fill="#ebe6da"/>
+  <rect x="110" y="72" width="700" height="7" fill="#5d7f9e"/>
+  <path d="M136 86V184" stroke="#aaa393" stroke-dasharray="3 5"/>
+  <path d="M700 79L810 146.4" stroke="#cfc8b8" stroke-opacity=".8"/>
+  <path d="M158 166H458" stroke="#5d7f9e" stroke-opacity=".5"/>
+  <path d="M158 173H338" stroke="#5d7f9e" stroke-opacity=".3"/>
+  <!-- seal -->
+  <circle cx="758" cy="132.0" r="27" fill="#5d7f9e"/>
+  <circle cx="758" cy="132.0" r="21" fill="none" stroke="#ebe6da" stroke-opacity=".7" stroke-width="1.5"/>
+  <g class="ring"><circle cx="758" cy="132.0" r="34" fill="none" stroke="#5d7f9e" stroke-width="1.5" stroke-dasharray="3 6"/></g>
+  <polygon points="758,121.0 769,132.0 758,143.0 747,132.0" fill="#ebe6da"/>
+  <g transform="translate(0,143.4)">
+<text x="158.0" class="g" style="animation-delay:0.300s">W</text>
+<text x="158.0" class="g" style="animation-delay:0.360s">K</text>
+<text x="158.0" class="g" style="animation-delay:0.420s">1</text>
+<text x="158.0" class="g" style="animation-delay:0.480s">&gt;</text>
+<text x="158.0" class="g" style="animation-delay:0.540s">D</text>
+<text x="158.0" class="g" style="animation-delay:0.600s">E</text>
+<text x="158.0" class="k" style="animation-delay:0.660s">C</text>
+<text x="158.0" class="g" style="animation-delay:10.660s">#</text>
+<text x="158.0" class="g" style="animation-delay:10.720s">G</text>
+<text x="181.0" class="g" style="animation-delay:0.345s">Z</text>
+<text x="181.0" class="g" style="animation-delay:0.405s">*</text>
+<text x="181.0" class="g" style="animation-delay:0.465s">D</text>
+<text x="181.0" class="g" style="animation-delay:0.525s">8</text>
+<text x="181.0" class="g" style="animation-delay:0.585s">P</text>
+<text x="181.0" class="g" style="animation-delay:0.645s">C</text>
+<text x="181.0" class="k" style="animation-delay:0.705s">A</text>
+<text x="181.0" class="g" style="animation-delay:10.705s">F</text>
+<text x="181.0" class="g" style="animation-delay:10.765s">3</text>
+<text x="204.0" class="g" style="animation-delay:0.390s">2</text>
+<text x="204.0" class="g" style="animation-delay:0.450s">E</text>
+<text x="204.0" class="g" style="animation-delay:0.510s">R</text>
+<text x="204.0" class="g" style="animation-delay:0.570s">F</text>
+<text x="204.0" class="g" style="animation-delay:0.630s">%</text>
+<text x="204.0" class="g" style="animation-delay:0.690s">3</text>
+<text x="204.0" class="k" style="animation-delay:0.750s">S</text>
+<text x="204.0" class="g" style="animation-delay:10.750s">D</text>
+<text x="204.0" class="g" style="animation-delay:10.810s">&amp;</text>
+<text x="227.0" class="g" style="animation-delay:0.435s">H</text>
+<text x="227.0" class="g" style="animation-delay:0.495s">Q</text>
+<text x="227.0" class="g" style="animation-delay:0.555s">&lt;</text>
+<text x="227.0" class="g" style="animation-delay:0.615s">&lt;</text>
+<text x="227.0" class="g" style="animation-delay:0.675s">*</text>
+<text x="227.0" class="g" style="animation-delay:0.735s">D</text>
+<text x="227.0" class="k" style="animation-delay:0.795s">T</text>
+<text x="227.0" class="g" style="animation-delay:10.795s">&amp;</text>
+<text x="227.0" class="g" style="animation-delay:10.855s">*</text>
+<text x="250.0" class="g" style="animation-delay:0.480s">1</text>
+<text x="250.0" class="g" style="animation-delay:0.540s">D</text>
+<text x="250.0" class="g" style="animation-delay:0.600s">Q</text>
+<text x="250.0" class="g" style="animation-delay:0.660s">C</text>
+<text x="250.0" class="g" style="animation-delay:0.720s">%</text>
+<text x="250.0" class="g" style="animation-delay:0.780s">J</text>
+<text x="250.0" class="k" style="animation-delay:0.840s">E</text>
+<text x="250.0" class="g" style="animation-delay:10.840s">U</text>
+<text x="250.0" class="g" style="animation-delay:10.900s">2</text>
+<text x="273.0" class="g" style="animation-delay:0.525s">K</text>
+<text x="273.0" class="g" style="animation-delay:0.585s">#</text>
+<text x="273.0" class="g" style="animation-delay:0.645s">H</text>
+<text x="273.0" class="g" style="animation-delay:0.705s">&amp;</text>
+<text x="273.0" class="g" style="animation-delay:0.765s">V</text>
+<text x="273.0" class="g" style="animation-delay:0.825s">%</text>
+<text x="273.0" class="k" style="animation-delay:0.885s">R</text>
+<text x="273.0" class="g" style="animation-delay:10.885s">?</text>
+<text x="273.0" class="g" style="animation-delay:10.945s">M</text>
+<text x="319.0" class="g" style="animation-delay:0.615s">G</text>
+<text x="319.0" class="g" style="animation-delay:0.675s">*</text>
+<text x="319.0" class="g" style="animation-delay:0.735s">&amp;</text>
+<text x="319.0" class="g" style="animation-delay:0.795s">&lt;</text>
+<text x="319.0" class="g" style="animation-delay:0.855s">N</text>
+<text x="319.0" class="g" style="animation-delay:0.915s">Z</text>
+<text x="319.0" class="k" style="animation-delay:0.975s">J</text>
+<text x="319.0" class="g" style="animation-delay:10.975s">G</text>
+<text x="319.0" class="g" style="animation-delay:11.035s">%</text>
+<text x="342.0" class="g" style="animation-delay:0.660s">E</text>
+<text x="342.0" class="g" style="animation-delay:0.720s">&amp;</text>
+<text x="342.0" class="g" style="animation-delay:0.780s">D</text>
+<text x="342.0" class="g" style="animation-delay:0.840s">=</text>
+<text x="342.0" class="g" style="animation-delay:0.900s">P</text>
+<text x="342.0" class="g" style="animation-delay:0.960s">7</text>
+<text x="342.0" class="k" style="animation-delay:1.020s">A</text>
+<text x="342.0" class="g" style="animation-delay:11.020s">?</text>
+<text x="342.0" class="g" style="animation-delay:11.080s">#</text>
+<text x="365.0" class="g" style="animation-delay:0.705s">3</text>
+<text x="365.0" class="g" style="animation-delay:0.765s">W</text>
+<text x="365.0" class="g" style="animation-delay:0.825s">5</text>
+<text x="365.0" class="g" style="animation-delay:0.885s">*</text>
+<text x="365.0" class="g" style="animation-delay:0.945s">5</text>
+<text x="365.0" class="g" style="animation-delay:1.005s">Z</text>
+<text x="365.0" class="k" style="animation-delay:1.065s">R</text>
+<text x="365.0" class="g" style="animation-delay:11.065s">V</text>
+<text x="365.0" class="g" style="animation-delay:11.125s">R</text>
+<text x="388.0" class="g" style="animation-delay:0.750s">M</text>
+<text x="388.0" class="g" style="animation-delay:0.810s">R</text>
+<text x="388.0" class="g" style="animation-delay:0.870s">F</text>
+<text x="388.0" class="g" style="animation-delay:0.930s">&amp;</text>
+<text x="388.0" class="g" style="animation-delay:0.990s">V</text>
+<text x="388.0" class="g" style="animation-delay:1.050s">9</text>
+<text x="388.0" class="k" style="animation-delay:1.110s">E</text>
+<text x="388.0" class="g" style="animation-delay:11.110s">7</text>
+<text x="388.0" class="g" style="animation-delay:11.170s">X</text>
+<text x="411.0" class="g" style="animation-delay:0.795s">4</text>
+<text x="411.0" class="g" style="animation-delay:0.855s">U</text>
+<text x="411.0" class="g" style="animation-delay:0.915s">+</text>
+<text x="411.0" class="g" style="animation-delay:0.975s">E</text>
+<text x="411.0" class="g" style="animation-delay:1.035s">H</text>
+<text x="411.0" class="g" style="animation-delay:1.095s">8</text>
+<text x="411.0" class="k" style="animation-delay:1.155s">T</text>
+<text x="411.0" class="g" style="animation-delay:11.155s">2</text>
+<text x="411.0" class="g" style="animation-delay:11.215s">L</text>
+<text x="434.0" class="g" style="animation-delay:0.840s">X</text>
+<text x="434.0" class="g" style="animation-delay:0.900s">K</text>
+<text x="434.0" class="g" style="animation-delay:0.960s">7</text>
+<text x="434.0" class="g" style="animation-delay:1.020s">2</text>
+<text x="434.0" class="g" style="animation-delay:1.080s">C</text>
+<text x="434.0" class="g" style="animation-delay:1.140s">/</text>
+<text x="434.0" class="k" style="animation-delay:1.200s">T</text>
+<text x="434.0" class="g" style="animation-delay:11.200s">E</text>
+<text x="434.0" class="g" style="animation-delay:11.260s">%</text>
+<text x="457.0" class="g" style="animation-delay:0.885s">&amp;</text>
+<text x="457.0" class="g" style="animation-delay:0.945s">W</text>
+<text x="457.0" class="g" style="animation-delay:1.005s">X</text>
+<text x="457.0" class="g" style="animation-delay:1.065s">Y</text>
+<text x="457.0" class="g" style="animation-delay:1.125s">+</text>
+<text x="457.0" class="g" style="animation-delay:1.185s">7</text>
+<text x="457.0" class="k" style="animation-delay:1.245s">E</text>
+<text x="457.0" class="g" style="animation-delay:11.245s">*</text>
+<text x="457.0" class="g" style="animation-delay:11.305s">5</text>
+<text x="503.0" class="g" style="animation-delay:0.975s">E</text>
+<text x="503.0" class="g" style="animation-delay:1.035s">F</text>
+<text x="503.0" class="g" style="animation-delay:1.095s">T</text>
+<text x="503.0" class="g" style="animation-delay:1.155s">6</text>
+<text x="503.0" class="g" style="animation-delay:1.215s">/</text>
+<text x="503.0" class="g" style="animation-delay:1.275s">E</text>
+<text x="503.0" class="k" style="animation-delay:1.335s">O</text>
+<text x="503.0" class="g" style="animation-delay:11.335s">D</text>
+<text x="503.0" class="g" style="animation-delay:11.395s">V</text>
+<text x="526.0" class="g" style="animation-delay:1.020s">&gt;</text>
+<text x="526.0" class="g" style="animation-delay:1.080s">&amp;</text>
+<text x="526.0" class="g" style="animation-delay:1.140s">?</text>
+<text x="526.0" class="g" style="animation-delay:1.200s">4</text>
+<text x="526.0" class="g" style="animation-delay:1.260s">U</text>
+<text x="526.0" class="g" style="animation-delay:1.320s">0</text>
+<text x="526.0" class="k" style="animation-delay:1.380s">R</text>
+<text x="526.0" class="g" style="animation-delay:11.380s">/</text>
+<text x="526.0" class="g" style="animation-delay:11.440s">Y</text>
+<text x="549.0" class="g" style="animation-delay:1.065s">B</text>
+<text x="549.0" class="g" style="animation-delay:1.125s">5</text>
+<text x="549.0" class="g" style="animation-delay:1.185s">Y</text>
+<text x="549.0" class="g" style="animation-delay:1.245s">L</text>
+<text x="549.0" class="g" style="animation-delay:1.305s">=</text>
+<text x="549.0" class="g" style="animation-delay:1.365s">H</text>
+<text x="549.0" class="k" style="animation-delay:1.425s">T</text>
+<text x="549.0" class="g" style="animation-delay:11.425s">7</text>
+<text x="549.0" class="g" style="animation-delay:11.485s">D</text>
+<text x="572.0" class="g" style="animation-delay:1.110s">P</text>
+<text x="572.0" class="g" style="animation-delay:1.170s">U</text>
+<text x="572.0" class="g" style="animation-delay:1.230s">J</text>
+<text x="572.0" class="g" style="animation-delay:1.290s">R</text>
+<text x="572.0" class="g" style="animation-delay:1.350s">1</text>
+<text x="572.0" class="g" style="animation-delay:1.410s">1</text>
+<text x="572.0" class="k" style="animation-delay:1.470s">I</text>
+<text x="572.0" class="g" style="animation-delay:11.470s">7</text>
+<text x="572.0" class="g" style="animation-delay:11.530s">F</text>
+<text x="595.0" class="g" style="animation-delay:1.155s">L</text>
+<text x="595.0" class="g" style="animation-delay:1.215s">4</text>
+<text x="595.0" class="g" style="animation-delay:1.275s">1</text>
+<text x="595.0" class="g" style="animation-delay:1.335s">%</text>
+<text x="595.0" class="g" style="animation-delay:1.395s">T</text>
+<text x="595.0" class="g" style="animation-delay:1.455s">J</text>
+<text x="595.0" class="k" style="animation-delay:1.515s">C</text>
+<text x="595.0" class="g" style="animation-delay:11.515s">3</text>
+<text x="595.0" class="g" style="animation-delay:11.575s">%</text>
+<text x="618.0" class="g" style="animation-delay:1.200s">T</text>
+<text x="618.0" class="g" style="animation-delay:1.260s">2</text>
+<text x="618.0" class="g" style="animation-delay:1.320s">Y</text>
+<text x="618.0" class="g" style="animation-delay:1.380s">?</text>
+<text x="618.0" class="g" style="animation-delay:1.440s">0</text>
+<text x="618.0" class="g" style="animation-delay:1.500s">Q</text>
+<text x="618.0" class="k" style="animation-delay:1.560s">I</text>
+<text x="618.0" class="g" style="animation-delay:11.560s">K</text>
+<text x="618.0" class="g" style="animation-delay:11.620s">F</text>
+<text x="641.0" class="g" style="animation-delay:1.245s">M</text>
+<text x="641.0" class="g" style="animation-delay:1.305s">K</text>
+<text x="641.0" class="g" style="animation-delay:1.365s">Q</text>
+<text x="641.0" class="g" style="animation-delay:1.425s">/</text>
+<text x="641.0" class="g" style="animation-delay:1.485s">Q</text>
+<text x="641.0" class="g" style="animation-delay:1.545s">A</text>
+<text x="641.0" class="k" style="animation-delay:1.605s">O</text>
+<text x="641.0" class="g" style="animation-delay:11.605s">7</text>
+<text x="641.0" class="g" style="animation-delay:11.665s">*</text>
   </g>
-  <polygon points="30,10 970,10 990,30 990,250 970,270 30,270 10,250 10,30" fill="none" stroke="#c9a227" stroke-width="2"/>
-  <polygon points="36,18 964,18 982,36 982,244 964,262 36,262 18,244 18,36" fill="none" stroke="#c9a227" stroke-opacity=".25"/>
+</g>
+</g>
 
-  <!-- panel-line marks -->
-  <g stroke="#e8dcc0" stroke-opacity=".35" stroke-width="1" fill="none">
-    <path d="M700 30 H760 L770 40"/>
-    <path d="M700 250 H760 L770 240"/>
-    <path d="M60 78 H620"/>
-  </g>
-
-  <!-- header text -->
-  <text x="60" y="62" class="mono" font-size="13" fill="#c9a227" letter-spacing="4">HI, I’M</text>
-  <text x="58" y="128" class="serif" font-size="42" fill="#e8dcc0" letter-spacing="2">CASTER JARETTE ORTICIO</text>
-
-  <polygon points="60,146 132,146 142,156 142,176 70,176 60,166" fill="#b3001b"/>
-  <text x="74" y="167" class="mono" font-size="15" font-weight="bold" fill="#f3ead6" letter-spacing="2">NuLi</text>
-  <text x="160" y="167" class="mono" font-size="14" fill="#8a94a6" letter-spacing="1">COMPUTER ENGINEERING STUDENT</text>
-
-  <text x="60" y="212" class="mono" font-size="14" fill="#e8dcc0" letter-spacing="1">EMBEDDED SYSTEMS  ▸  EDGE AI / VISION  ▸  FULL-STACK</text>
-
-  <text x="60" y="242" class="mono" font-size="11" fill="#c9a227" fill-opacity=".8" letter-spacing="3">ANTIPOLO / PASIG CITY, PHILIPPINES</text>
-
-  <!-- emblem: seal + reticle -->
-  <g class="spin">
-    <circle cx="860" cy="140" r="92" fill="none" stroke="#c9a227" stroke-width="1.5" stroke-dasharray="4 8"/>
-  </g>
-  <g class="spin-r">
-    <circle cx="860" cy="140" r="78" fill="none" stroke="#b3001b" stroke-width="2" stroke-dasharray="60 22"/>
-  </g>
-  <g stroke="#e8dcc0" stroke-opacity=".6" stroke-width="1.5">
-    <path d="M860 36 V58"/><path d="M860 222 V244"/>
-    <path d="M756 140 H778"/><path d="M942 140 H964"/>
-  </g>
-  <polygon points="860,82 910,111 910,169 860,198 810,169 810,111" fill="#12141c" stroke="#c9a227" stroke-width="2"/>
-  <polygon points="860,96 898,118 898,162 860,184 822,162 822,118" fill="none" stroke="#c9a227" stroke-opacity=".35"/>
-  <!-- circuit traces -->
-  <g stroke="#b3001b" stroke-width="2" fill="none">
-    <path d="M830 128 H845 L852 121"/>
-    <path d="M890 152 H875 L868 159"/>
-  </g>
-  <circle cx="830" cy="128" r="3" fill="#b3001b"/>
-  <circle cx="890" cy="152" r="3" fill="#b3001b"/>
-  <polygon points="860,116 878,140 860,164 842,140" fill="#b3001b" stroke="#e8dcc0" stroke-width="1.5"/>
-  <text x="860" y="146" class="serif" font-size="16" fill="#f3ead6" text-anchor="middle" font-weight="bold">N</text>
+<!-- barcode + status blocks (Wing) -->
+<g fill="#8fb0cc" fill-opacity=".6"><rect x="858" y="196" width="1" height="34"/><rect x="862" y="196" width="2" height="34"/><rect x="866" y="196" width="1" height="34"/><rect x="870" y="196" width="4" height="34"/><rect x="877" y="196" width="4" height="34"/><rect x="885" y="196" width="2" height="34"/><rect x="889" y="196" width="4" height="34"/><rect x="897" y="196" width="1" height="34"/><rect x="901" y="196" width="4" height="34"/><rect x="908" y="196" width="3" height="34"/><rect x="914" y="196" width="3" height="34"/><rect x="919" y="196" width="3" height="34"/><rect x="926" y="196" width="3" height="34"/><rect x="931" y="196" width="1" height="34"/><rect x="934" y="196" width="1" height="34"/><rect x="938" y="196" width="1" height="34"/><rect x="941" y="196" width="2" height="34"/><rect x="947" y="196" width="1" height="34"/><rect x="950" y="196" width="1" height="34"/><rect x="955" y="196" width="1" height="34"/></g>
+<g fill="#8fb0cc">
+  <rect x="858" y="40" width="22" height="6" fill-opacity=".7"/><rect x="884" y="40" width="22" height="6" fill-opacity=".45"/>
+  <rect x="910" y="40" width="22" height="6" fill-opacity=".25"/><rect x="936" y="40" width="22" height="6" fill="#b3001b"/>
+</g>
+<path d="M858 56H958M858 62H930" stroke="#8fb0cc" stroke-opacity=".3"/>
 </svg>
