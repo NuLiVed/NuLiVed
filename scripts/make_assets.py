@@ -85,6 +85,13 @@ BLUE = "#5d7f9e"
 BLUE_L = "#8fb0cc"
 RED = "#b3001b"
 GOLD = "#c9a227"
+# One accent per faction, used on its header tab, mark, panel band and watermark.
+ACCENT = {"index": "#7fb2d9",   # pale prescript blue
+          "thumb": "#d9822b",   # amber on black
+          "ring": "#c8102e",    # paint crimson
+          "middle": "#f2c230",  # yellow
+          "cloud": "#8c3b5e",   # dark plum
+          "skull": GOLD}
 GLYPHS = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+=<>/?"
 TYPE = "'Courier New',Courier,monospace"            # typewriter: names, slips
 MONO = "Consolas,'SF Mono',Menlo,monospace"         # UI labels, chips
@@ -131,14 +138,14 @@ def cut(x, y, w, h, c=22, c2=10):
     return f"{x},{y} {x + w - c},{y} {x + w},{y + c} {x + w},{y + h} {x + c2},{y + h} {x},{y + h - c2}"
 
 
-def paper(x, y, w, h, band=True):
+def paper(x, y, w, h, band=True, accent=BLUE):
     """A prescript slip cut like a Limbus panel: paper, grain, gold hairline, blue band."""
     pts, c = cut(x, y, w, h), 22
     s = (f'<g filter="url(#shadow)"><polygon points="{pts}" fill="{PAPER}"/></g>'
          f'<polygon points="{pts}" fill="{PAPER}" filter="url(#grain)"/>'
          f'<polygon points="{cut(x + 5, y + 5, w - 10, h - 10, c - 3, 7)}" fill="none" stroke="{GOLD}" stroke-opacity=".55"/>')
     if band:
-        s += f'<polygon points="{x},{y} {x + w - c},{y} {x + w - c + 6},{y + 6} {x},{y + 6}" fill="{BLUE}"/>'
+        s += f'<polygon points="{x},{y} {x + w - c},{y} {x + w - c + 6},{y + 6} {x},{y + 6}" fill="{accent}"/>'
     return s
 
 
@@ -217,7 +224,7 @@ def skull(color, hole=BLUE):
 
 # Faction marks: small original symbols, one per section header.
 def mark(kind):
-    g = GOLD
+    g = ACCENT.get(kind, GOLD)
     if kind == "index":      # sealed prescript envelope
         return (f'<rect x="-14" y="-9" width="28" height="18" fill="none" stroke="{g}" stroke-width="1.6"/>'
                 f'<path d="M-14 -9L0 2L14 -9" fill="none" stroke="{g}" stroke-width="1.6"/><circle cx="0" cy="2" r="3.2" fill="{RED}"/>')
@@ -333,8 +340,8 @@ def header(word, num, kind):
     ticks = "".join(f'<path d="M{x} 30V{34 if x % 100 else 38}"/>' for x in range(int(pw) + 40, 820, 20))
     body = f'''<path d="M4 46 C{pw * .4} 40 {pw * .8} 30 {pw + 40} 14 L{pw + 44} 22 C{pw * .8} 38 {pw * .4} 48 8 54 Z" fill="{RED}"/>
 <polygon points="0,6 {pw},6 {pw + 14},20 {pw},40 0,40" fill="{DARK}"/>
-<polygon points="0,6 48,6 40,40 0,40" fill="{GOLD}"/>
-<text x="21" y="30" text-anchor="middle" font-family="{SERIF}" font-size="17" font-weight="700" fill="{DARK}">{num}</text>
+<polygon points="0,6 48,6 40,40 0,40" fill="{ACCENT[kind]}"/>
+<text x="21" y="30" text-anchor="middle" font-family="{SERIF}" font-size="17" font-weight="700" fill="{PAPER if kind == 'cloud' else DARK}">{num}</text>
 <path d="M{pw - 8} 10L{pw + 6} 20L{pw - 8} 36" fill="none" stroke="{GOLD}" stroke-opacity=".6"/>
 <text x="62" y="31" font-family="{SERIF}" font-size="22" fill="{PAPER}" letter-spacing="4">{esc(word)}</text>
 <g transform="translate(871,30)">{mark(kind)}</g>
@@ -355,7 +362,7 @@ def about():
                     f'<text x="230" y="{y + 21}" font-family="{SERIF}" font-size="18" fill="{DARK}">{esc(v)}</text>')
         if i < len(ABOUT) - 1:
             rows.append(f'<path d="M44 {y + row - 6}H{W - 44}" stroke="{PAPER3}" stroke-dasharray="2 4"/>')
-    body = (paper(4, 8, W - 8, H - 18) + f'<path d="M204 26V{H - 24}" stroke="{BLUE}" stroke-opacity=".35"/>'
+    body = (paper(4, 8, W - 8, H - 18, accent=ACCENT["thumb"]) + f'<path d="M204 26V{H - 24}" stroke="{BLUE}" stroke-opacity=".35"/>'
             + "".join(rows) + watermark("thumb", W - 110, H / 2, 3.2))
     return svg(W, H, body, "About. " + "; ".join(f"{k.title()}: {v}" for k, v in ABOUT))
 
@@ -373,7 +380,7 @@ def skills():
     for r, rh in enumerate(row_h):
         for n, title, ch_svg in cards[r * 3:r * 3 + 3]:
             x = 4 + (n % 3) * (cw + gap)
-            out.append(f'<g transform="translate({x},{y})">{paper(0, 0, cw, rh)}'
+            out.append(f'<g transform="translate({x},{y})">{paper(0, 0, cw, rh, accent=ACCENT["ring"])}'
                        f'{flecks(34, 30)}{wax(34, 30, n + 1)}'
                        f'<text x="58" y="37" font-family="{SERIF}" font-size="20" fill="{DARK}">{esc(title)}</text>'
                        f'<path d="M22 54H{cw - 22}" stroke="{PAPER3}" stroke-dasharray="2 4"/>'
@@ -417,10 +424,10 @@ def project(p, idx, kind):
     label = f'{p["title"]}. {p["sub"]}. {p["desc"]} {("My part: " + p["part"]) if p.get("part") else ""} Stack: {", ".join(p["tags"])}.'
     nod = watermark(kind, W - 92, H / 2 + 14, 2.8, .16)
     spine = (f'<polygon points="4,6 26,6 26,{H - 8} 14,{H - 8} 4,{H - 18}" fill="{DARK}"/>'
-             f'<polygon points="15,20 20,26 15,32 10,26" fill="{GOLD}"/>'
-             f'<polygon points="15,{H - 34} 20,{H - 28} 15,{H - 22} 10,{H - 28}" fill="{GOLD}"/>'
+             f'<polygon points="15,20 20,26 15,32 10,26" fill="{ACCENT[kind]}"/>'
+             f'<polygon points="15,{H - 34} 20,{H - 28} 15,{H - 22} 10,{H - 28}" fill="{ACCENT[kind]}"/>'
              f'<path d="M15 40V{H - 42}" stroke="{GOLD}" stroke-opacity=".35" stroke-dasharray="2 5"/>')
-    return svg(W, H, paper(4, 6, W - 8, H - 14) + spine + head + corner + "".join(body) + nod, label)
+    return svg(W, H, paper(4, 6, W - 8, H - 14, accent=ACCENT[kind]) + spine + head + corner + "".join(body) + nod, label)
 
 
 def footer():

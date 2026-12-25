@@ -9,11 +9,11 @@
 <style></style>
 <path d="M4 46 C96.80000000000001 40 193.60000000000002 30 282.0 14 L286.0 22 C193.60000000000002 38 96.80000000000001 48 8 54 Z" fill="#b3001b"/>
 <polygon points="0,6 242.0,6 256.0,20 242.0,40 0,40" fill="#1c1e24"/>
-<polygon points="0,6 48,6 40,40 0,40" fill="#c9a227"/>
+<polygon points="0,6 48,6 40,40 0,40" fill="#f2c230"/>
 <text x="21" y="30" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="17" font-weight="700" fill="#1c1e24">IV</text>
 <path d="M234.0 10L248.0 20L234.0 36" fill="none" stroke="#c9a227" stroke-opacity=".6"/>
 <text x="62" y="31" font-family="Georgia,'Times New Roman',serif" font-size="22" fill="#ebe6da" letter-spacing="4">PROJECTS</text>
-<g transform="translate(871,30)"><path d="M-12 -9V9M-6 -9V9M0 -9V9M6 -9V9" stroke="#c9a227" stroke-width="2"/><path d="M-16 6L10 -6" stroke="#b3001b" stroke-width="2.2"/></g>
+<g transform="translate(871,30)"><path d="M-12 -9V9M-6 -9V9M0 -9V9M6 -9V9" stroke="#f2c230" stroke-width="2"/><path d="M-16 6L10 -6" stroke="#b3001b" stroke-width="2.2"/></g>
 <path d="M266.0 30H826M916 30H1000" stroke="#5d7f9e" stroke-opacity=".6"/>
 <g stroke="#5d7f9e" stroke-opacity=".6"><path d="M282 30V34"/><path d="M302 30V34"/><path d="M322 30V34"/><path d="M342 30V34"/><path d="M362 30V34"/><path d="M382 30V34"/><path d="M402 30V34"/><path d="M422 30V34"/><path d="M442 30V34"/><path d="M462 30V34"/><path d="M482 30V34"/><path d="M502 30V34"/><path d="M522 30V34"/><path d="M542 30V34"/><path d="M562 30V34"/><path d="M582 30V34"/><path d="M602 30V34"/><path d="M622 30V34"/><path d="M642 30V34"/><path d="M662 30V34"/><path d="M682 30V34"/><path d="M702 30V34"/><path d="M722 30V34"/><path d="M742 30V34"/><path d="M762 30V34"/><path d="M782 30V34"/><path d="M802 30V34"/></g>
 <rect x="920" y="20" width="18" height="5" fill="#5d7f9e" fill-opacity=".7"/><rect x="942" y="20" width="18" height="5" fill="#5d7f9e" fill-opacity=".4"/>

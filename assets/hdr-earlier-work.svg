@@ -9,11 +9,11 @@
 <style></style>
 <path d="M4 46 C123.2 40 246.4 30 348.0 14 L352.0 22 C246.4 38 123.2 48 8 54 Z" fill="#b3001b"/>
 <polygon points="0,6 308.0,6 322.0,20 308.0,40 0,40" fill="#1c1e24"/>
-<polygon points="0,6 48,6 40,40 0,40" fill="#c9a227"/>
-<text x="21" y="30" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="17" font-weight="700" fill="#1c1e24">V</text>
+<polygon points="0,6 48,6 40,40 0,40" fill="#8c3b5e"/>
+<text x="21" y="30" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="17" font-weight="700" fill="#ebe6da">V</text>
 <path d="M300.0 10L314.0 20L300.0 36" fill="none" stroke="#c9a227" stroke-opacity=".6"/>
 <text x="62" y="31" font-family="Georgia,'Times New Roman',serif" font-size="22" fill="#ebe6da" letter-spacing="4">EARLIER WORK</text>
-<g transform="translate(871,30)"><path d="M-14 6H12A6 6 0 0 0 10 -5A8 8 0 0 0 -4 -7A6 6 0 0 0 -14 6Z" fill="none" stroke="#c9a227" stroke-width="1.6"/><path d="M-2 2a3 3 0 1 1 4 -3" fill="none" stroke="#c9a227" stroke-width="1.4"/></g>
+<g transform="translate(871,30)"><path d="M-14 6H12A6 6 0 0 0 10 -5A8 8 0 0 0 -4 -7A6 6 0 0 0 -14 6Z" fill="none" stroke="#8c3b5e" stroke-width="1.6"/><path d="M-2 2a3 3 0 1 1 4 -3" fill="none" stroke="#8c3b5e" stroke-width="1.4"/></g>
 <path d="M332.0 30H826M916 30H1000" stroke="#5d7f9e" stroke-opacity=".6"/>
 <g stroke="#5d7f9e" stroke-opacity=".6"><path d="M348 30V34"/><path d="M368 30V34"/><path d="M388 30V34"/><path d="M408 30V34"/><path d="M428 30V34"/><path d="M448 30V34"/><path d="M468 30V34"/><path d="M488 30V34"/><path d="M508 30V34"/><path d="M528 30V34"/><path d="M548 30V34"/><path d="M568 30V34"/><path d="M588 30V34"/><path d="M608 30V34"/><path d="M628 30V34"/><path d="M648 30V34"/><path d="M668 30V34"/><path d="M688 30V34"/><path d="M708 30V34"/><path d="M728 30V34"/><path d="M748 30V34"/><path d="M768 30V34"/><path d="M788 30V34"/><path d="M808 30V34"/></g>
 <rect x="920" y="20" width="18" height="5" fill="#5d7f9e" fill-opacity=".7"/><rect x="942" y="20" width="18" height="5" fill="#5d7f9e" fill-opacity=".4"/>
