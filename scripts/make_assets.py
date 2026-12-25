@@ -142,6 +142,16 @@ def paper(x, y, w, h, band=True):
     return s
 
 
+def wax(cx, cy, n):
+    """Red wax seal with a wobbly edge and a Roman numeral (syndicate-style)."""
+    import math
+    r = [14 + (1.6 if i % 2 else -0.4) + rnd.uniform(-.6, .6) for i in range(16)]
+    pts = " ".join(f"{cx + r[i] * math.cos(i * math.pi / 8):.1f},{cy + r[i] * math.sin(i * math.pi / 8):.1f}" for i in range(16))
+    num = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"][n - 1]
+    return (f'<polygon points="{pts}" fill="{RED}"/><circle cx="{cx}" cy="{cy}" r="10.5" fill="none" stroke="#7d0013" stroke-width="1.2"/>'
+            f'<text x="{cx}" y="{cy + 4.5}" text-anchor="middle" font-family="{SERIF}" font-size="{12 if len(num) < 3 else 9.5}" font-weight="700" fill="{PAPER}">{num}</text>')
+
+
 def slash_mark(x, y):
     return f'<path d="M{x} {y + 13} L{x + 40} {y} L{x + 43} {y + 4} L{x + 3} {y + 16} Z" fill="{RED}" opacity=".85"/>'
 
@@ -222,11 +232,17 @@ def banner():
     splats = "".join(f'<circle cx="{x}" cy="{y}" r="{r}"/>' for x, y, r in
                      [(668, 30, 4), (690, 22, 2), (652, 48, 2.5), (82, 236, 3), (64, 246, 1.8), (704, 40, 1.5)])
     seal_x, seal_y = sx + sw - 52, sy + sh / 2
+    # glimpse: X-shaped thruster fins peeking out from behind the slips
+    glimpse = "".join(
+        f'<g transform="rotate({a})"><polygon points="-12,-30 12,-30 8,-118 0,-132 -8,-118" fill="#18202c" stroke="{BLUE_L}" stroke-opacity=".35"/>'
+        f'<path d="M0 -40V-112" stroke="{BLUE_L}" stroke-opacity=".18"/>'
+        f'<rect class="tip" x="-4" y="-132" width="8" height="7" fill="{RED}"/></g>' for a in (52, 128, 232, 308))
     css = (scramble_css(T, fd, hold, RED, DARK, TYPE, size) +
            f"@keyframes spin{{to{{transform:rotate(360deg)}}}}"
            f".ring{{transform-origin:{seal_x}px {seal_y}px;animation:spin 30s linear infinite}}"
            f"@keyframes drift{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-3px)}}}}"
-           f".slip{{animation:drift 6s ease-in-out infinite}}")
+           f".slip{{animation:drift 6s ease-in-out infinite}}"
+           f"@keyframes tip{{0%,100%{{opacity:.35}}50%{{opacity:1}}}}.tip{{animation:tip 2.2s ease-in-out infinite}}")
     body = f'''<rect width="{W}" height="{H}" fill="{INK}"/><rect width="{W}" height="{H}" fill="url(#grid)"/>
 <g stroke="{BLUE_L}" stroke-opacity=".35">{ticks}</g>
 <path d="M40 238H330" stroke="{BLUE_L}" stroke-opacity=".3"/><path d="M40 244H220" stroke="{BLUE_L}" stroke-opacity=".18"/>
@@ -234,6 +250,7 @@ def banner():
 <path d="M70 250 C200 200 420 110 700 18 L716 26 C470 120 250 214 92 258 Z" fill="{RED}" opacity=".9"/>
 <path d="M120 252 C300 190 480 120 640 62 L646 68 C500 128 320 198 132 256 Z" fill="{RED}" opacity=".45"/>
 <g fill="{RED}" opacity=".85">{splats}</g>
+<g transform="translate(790,132)" opacity=".55">{glimpse}</g>
 <g class="slip">
 <rect x="{sx + 30}" y="{sy - 6}" width="{sw}" height="{sh}" fill="{PAPER3}" transform="rotate(4 {cx} {cy})"/>
 <rect x="{sx + 14}" y="{sy - 2}" width="{sw}" height="{sh}" fill="{PAPER2}" transform="rotate(-5 {cx} {cy})"/>
@@ -318,7 +335,7 @@ def skills():
     cards, heights = [], []
     for n, (title, items) in enumerate(SKILLS):
         ch_svg, ch_h = chips(items, 22, 70, cw - 44)
-        heights.append(70 + ch_h + 28)
+        heights.append(70 + ch_h + 30)
         cards.append((n, title, ch_svg))
     row_h = [max(heights[i:i + 3]) for i in range(0, len(SKILLS), 3)]
     H = 8 + sum(row_h) + gap * (len(row_h) - 1) + 14
@@ -327,9 +344,9 @@ def skills():
         for n, title, ch_svg in cards[r * 3:r * 3 + 3]:
             x = 4 + (n % 3) * (cw + gap)
             out.append(f'<g transform="translate({x},{y})">{paper(0, 0, cw, rh)}'
-                       f'<text x="22" y="32" font-family="{MONO}" font-size="12" font-weight="700" fill="{BLUE}" letter-spacing="3">{n + 1:02d}</text>'
-                       f'<text x="52" y="33" font-family="{SERIF}" font-size="20" fill="{DARK}">{esc(title)}</text>'
-                       f'<path d="M22 48H{cw - 22}" stroke="{PAPER3}" stroke-dasharray="2 4"/>'
+                       f'{wax(34, 30, n + 1)}'
+                       f'<text x="58" y="37" font-family="{SERIF}" font-size="20" fill="{DARK}">{esc(title)}</text>'
+                       f'<path d="M22 54H{cw - 22}" stroke="{PAPER3}" stroke-dasharray="2 4"/>'
                        f'{ch_svg}{slash_mark(cw - 56, rh - 22)}</g>')
         y += rh + gap
     names = "; ".join(f"{t}: {', '.join(i)}" for t, i in SKILLS)
