@@ -15,7 +15,8 @@ OUT = Path(__file__).resolve().parent.parent / "assets" / "activity.svg"
 
 INK, PAPER, PAPER3, DARK = "#0d1117", "#ebe6da", "#aaa393", "#1c1e24"
 BLUE, BLUE_L, RED, GOLD = "#5d7f9e", "#8fb0cc", "#b3001b", "#c9a227"
-LEVELS = ["#1b2029", "#26384a", "#3b5a78", "#6f93b5", "#b3d0e8"]  # empty → busiest
+INDEX = "#7fb2d9"   # pale prescript blue (matches the Activity header)
+LEVELS = ["#1b2029", "#253a4e", "#3a6185", "#7fb2d9", "#d6e8f5"]  # empty → busiest
 MONO = "Consolas,'SF Mono',Menlo,monospace"
 SERIF = "Georgia,'Times New Roman',serif"
 TYPE = "'Courier New',Courier,monospace"
@@ -64,7 +65,9 @@ def stat(x, value, label):
     w = 200
     pts = f"{x},34 {x + w - 14},34 {x + w},48 {x + w},92 {x + 8},92 {x},84"
     return (f'<polygon points="{pts}" fill="{PAPER}"/>'
-            f'<polygon points="{x},34 {x + w - 14},34 {x + w - 9},39 {x},39" fill="{BLUE}"/>'
+            f'<polygon points="{x},34 {x + w - 14},34 {x + w - 9},39 {x},39" fill="{INDEX}"/>'
+            f'<path d="M{x + 4} 40L{x + w / 2} 52L{x + w - 4} 40" fill="none" stroke="{PAPER3}" stroke-opacity=".45"/>'
+            f'<circle cx="{x + w / 2}" cy="52" r="3" fill="{RED}" opacity=".8"/>'
             f'<text x="{x + 16}" y="74" font-family="{TYPE}" font-size="26" font-weight="700" fill="{DARK}">{value}</text>'
             f'<text x="{x + w - 14}" y="74" text-anchor="end" font-family="{MONO}" font-size="11" font-weight="700" fill="{BLUE}" letter-spacing="1.5">{label}</text>')
 
@@ -106,7 +109,14 @@ def draw(cal):
 {stat(40, f"{cal['totalContributions']:,}", "IN THE LAST YEAR")}
 {stat(262, f"{longest}d", "LONGEST STREAK")}
 {stat(484, f"{current}d", "CURRENT STREAK")}
-<path d="M720 92 C780 70 860 48 960 30 L962 36 C864 54 784 76 724 98 Z" fill="{RED}" opacity=".9"/>
+<g transform="rotate(-4 840 64)">
+<rect x="748" y="36" width="190" height="56" fill="{PAPER3}" transform="rotate(5 840 64)"/>
+<rect x="740" y="34" width="190" height="56" fill="{PAPER}"/><rect x="740" y="34" width="190" height="5" fill="{INDEX}"/>
+<text x="754" y="56" font-family="{TYPE}" font-size="10" font-weight="700" fill="{BLUE}" letter-spacing="1">PRESCRIPT</text>
+<g fill="{DARK}" fill-opacity=".75"><rect x="754" y="63" width="64" height="5"/><rect x="822" y="63" width="38" height="5"/>
+<rect x="754" y="73" width="30" height="5"/><rect x="788" y="73" width="72" height="5"/></g>
+<circle cx="902" cy="68" r="13" fill="{RED}"/><circle cx="902" cy="68" r="9" fill="none" stroke="#7d0013" stroke-width="1.2"/>
+<polygon points="902,63 907,68 902,73 897,68" fill="{PAPER}"/></g>
 <g stroke="{BLUE_L}" stroke-opacity=".3">{ticks}</g>
 {"".join(months)}{days_lbl}{"".join(cells)}{legend}
 <text x="40" y="{H - 22}" font-family="{MONO}" font-size="10" fill="{BLUE_L}" fill-opacity=".6">UPDATED {date.today().isoformat()}</text>'''
