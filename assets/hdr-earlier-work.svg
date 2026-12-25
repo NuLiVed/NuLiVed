@@ -5,14 +5,17 @@
   <feComposite in2="SourceGraphic" operator="in"/></filter>
 <filter id="shadow" x="-5%" y="-10%" width="110%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".35"/></filter>
 <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-  <path d="M20 0H0V20" fill="none" stroke="#8fb0cc" stroke-opacity=".06"/></pattern></defs>
+  <path d="M20 0H0V20" fill="none" stroke="#8fb0cc" stroke-opacity=".06"/></pattern><pattern id="hz" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="10" fill="#c9a227"/></pattern></defs>
 <style></style>
-<path d="M4 46 C107.2 40 214.4 30 308.0 14 L312.0 22 C214.4 38 107.2 48 8 54 Z" fill="#b3001b"/>
-<polygon points="0,6 268.0,6 282.0,20 268.0,40 0,40" fill="#1c1e24"/>
-<rect x="0" y="6" width="5" height="34" fill="#5d7f9e"/>
-<text x="22" y="31" font-family="Georgia,'Times New Roman',serif" font-size="22" fill="#ebe6da" letter-spacing="4">EARLIER WORK</text>
-<path d="M292.0 30H1000" stroke="#5d7f9e" stroke-opacity=".6"/>
-<g stroke="#5d7f9e" stroke-opacity=".6"><path d="M308 30V34"/><path d="M328 30V34"/><path d="M348 30V34"/><path d="M368 30V34"/><path d="M388 30V34"/><path d="M408 30V34"/><path d="M428 30V34"/><path d="M448 30V34"/><path d="M468 30V34"/><path d="M488 30V34"/><path d="M508 30V34"/><path d="M528 30V34"/><path d="M548 30V34"/><path d="M568 30V34"/><path d="M588 30V34"/><path d="M608 30V34"/><path d="M628 30V34"/><path d="M648 30V34"/><path d="M668 30V34"/><path d="M688 30V34"/><path d="M708 30V34"/><path d="M728 30V34"/><path d="M748 30V34"/><path d="M768 30V34"/><path d="M788 30V34"/><path d="M808 30V34"/><path d="M828 30V34"/><path d="M848 30V34"/><path d="M868 30V34"/><path d="M888 30V34"/></g>
+<path d="M4 46 C123.2 40 246.4 30 348.0 14 L352.0 22 C246.4 38 123.2 48 8 54 Z" fill="#b3001b"/>
+<polygon points="0,6 308.0,6 322.0,20 308.0,40 0,40" fill="#1c1e24"/>
+<polygon points="0,6 48,6 40,40 0,40" fill="#c9a227"/>
+<text x="21" y="30" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="17" font-weight="700" fill="#1c1e24">V</text>
+<path d="M300.0 10L314.0 20L300.0 36" fill="none" stroke="#c9a227" stroke-opacity=".6"/>
+<text x="62" y="31" font-family="Georgia,'Times New Roman',serif" font-size="22" fill="#ebe6da" letter-spacing="4">EARLIER WORK</text>
+<rect x="836" y="26" width="70" height="8" fill="url(#hz)" opacity=".8"/>
+<path d="M332.0 30H826M916 30H1000" stroke="#5d7f9e" stroke-opacity=".6"/>
+<g stroke="#5d7f9e" stroke-opacity=".6"><path d="M348 30V34"/><path d="M368 30V34"/><path d="M388 30V34"/><path d="M408 30V34"/><path d="M428 30V34"/><path d="M448 30V34"/><path d="M468 30V34"/><path d="M488 30V34"/><path d="M508 30V34"/><path d="M528 30V34"/><path d="M548 30V34"/><path d="M568 30V34"/><path d="M588 30V34"/><path d="M608 30V34"/><path d="M628 30V34"/><path d="M648 30V34"/><path d="M668 30V34"/><path d="M688 30V34"/><path d="M708 30V34"/><path d="M728 30V34"/><path d="M748 30V34"/><path d="M768 30V34"/><path d="M788 30V34"/><path d="M808 30V34"/></g>
 <rect x="920" y="20" width="18" height="5" fill="#5d7f9e" fill-opacity=".7"/><rect x="942" y="20" width="18" height="5" fill="#5d7f9e" fill-opacity=".4"/>
 <rect x="964" y="20" width="18" height="5" fill="#b3001b"/>
 </svg>

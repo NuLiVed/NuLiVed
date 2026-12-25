@@ -12,18 +12,17 @@ import random
 from pathlib import Path
 
 # ── CONTENT ────────────────────────────────────────────────────────────────
-NAME = "CASTER JARETTE ORTICIO"
+NAME = "CASTER ORTICIO"
 LINES = [
     "ESP32 > Raspberry Pi > Cloud > App",
     "I build the circuit, the model and the app",
     "Embedded / Edge AI / Full-Stack",
 ]
 ABOUT = [
-    ("NAME", "Caster Jarette Orticio (NuLi)"),
+    ("NAME", "Caster Orticio (NuLi)"),
     ("STUDYING", "Computer Engineering, aiming for embedded systems"),
     ("WHAT I BUILD", "Firmware ↔ edge AI ↔ backend ↔ mobile and desktop apps"),
     ("FOCUS", "Cyber-physical and IoT systems: sensors in, decisions out"),
-    ("LOCATION", "Antipolo / Pasig City, Philippines"),
 ]
 SKILLS = [
     ("Hardware & Firmware", ["C / C++", "Arduino", "ESP32", "Raspberry Pi 5", "Linux / systemd"]),
@@ -127,13 +126,19 @@ FILTERS = f'''
   <path d="M20 0H0V20" fill="none" stroke="{BLUE_L}" stroke-opacity=".06"/></pattern>'''
 
 
+def cut(x, y, w, h, c=22, c2=10):
+    """Polygon points for a panel with a big cut top-right and a small cut bottom-left."""
+    return f"{x},{y} {x + w - c},{y} {x + w},{y + c} {x + w},{y + h} {x + c2},{y + h} {x},{y + h - c2}"
+
+
 def paper(x, y, w, h, band=True):
-    """A prescript slip: paper, grain, blue band, folded-corner crease."""
-    s = (f'<g filter="url(#shadow)"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{PAPER}"/></g>'
-         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{PAPER}" filter="url(#grain)"/>'
-         f'<path d="M{x + w - 70} {y}L{x + w} {y + 56}" stroke="{PAPER3}" stroke-opacity=".5"/>')
+    """A prescript slip cut like a Limbus panel: paper, grain, gold hairline, blue band."""
+    pts, c = cut(x, y, w, h), 22
+    s = (f'<g filter="url(#shadow)"><polygon points="{pts}" fill="{PAPER}"/></g>'
+         f'<polygon points="{pts}" fill="{PAPER}" filter="url(#grain)"/>'
+         f'<polygon points="{cut(x + 5, y + 5, w - 10, h - 10, c - 3, 7)}" fill="none" stroke="{GOLD}" stroke-opacity=".55"/>')
     if band:
-        s += f'<rect x="{x}" y="{y}" width="{w}" height="6" fill="{BLUE}"/>'
+        s += f'<polygon points="{x},{y} {x + w - c},{y} {x + w - c + 6},{y + 6} {x},{y + 6}" fill="{BLUE}"/>'
     return s
 
 
@@ -189,20 +194,31 @@ def scramble_css(T, fd, hold, glyph_fill, final_fill, font, size):
             f"@keyframes k{{0%{{opacity:1}}{pct(hold)}{{opacity:0}}100%{{opacity:0}}}}")
 
 
+def skull(color):
+    """Small skull and crossbones in one colour (used faintly on the seal)."""
+    bones = "".join(
+        f'<g transform="rotate({a})"><path d="M-15 0H15" stroke="{color}" stroke-width="4" stroke-linecap="round"/>'
+        + "".join(f'<circle cx="{sx}" cy="{sy}" r="2.6" fill="{color}"/>' for sx in (-16, 16) for sy in (-2, 2)) + "</g>"
+        for a in (38, -38))
+    return (bones + f'<circle cx="0" cy="-3" r="9" fill="{color}"/><rect x="-5.5" y="2" width="11" height="7" rx="2" fill="{color}"/>'
+            f'<circle cx="-3.6" cy="-3" r="2.5" fill="{BLUE}"/><circle cx="3.6" cy="-3" r="2.5" fill="{BLUE}"/>'
+            f'<polygon points="0,0.6 -1.3,3 1.3,3" fill="{BLUE}"/>')
+
+
 # ── PANELS ─────────────────────────────────────────────────────────────────
 def banner():
     W, H = 1000, 260
     sx, sy, sw, sh = 110, 72, 700, 120
     cx, cy = sx + sw / 2, sy + sh / 2
-    size, cw, T, fd, hold = 38, 23.0, 12.0, 0.06, 10.0
+    size, cw, T, fd, hold = 50, 30.5, 12.0, 0.06, 10.0
     nx = sx + 48
     letters = scramble(NAME, nx, cw, start=0.3, stagger=0.045, fd=fd, hold=hold)
     ticks = "".join(f'<path d="M{x} 14V{20 if x % 100 else 26}"/>' for x in range(40, 961, 20))
-    bars, bx = [], 858
-    while bx < 958:
-        w = rnd.choice([1, 1, 2, 3, 4])
-        bars.append(f'<rect x="{bx}" y="196" width="{w}" height="34"/>')
-        bx += w + rnd.choice([2, 3, 4])
+    # hidden: the barcode is "XM-X1" in 8-bit ASCII, thick bar = 1, thin bar = 0
+    bars, bx = [], 856.0
+    for bit in "".join(f"{ord(c):08b}" for c in "XM-X1"):
+        bars.append(f'<rect x="{bx:.1f}" y="196" width="{1.9 if bit == "1" else 0.7}" height="34"/>')
+        bx += 2.6
     splats = "".join(f'<circle cx="{x}" cy="{y}" r="{r}"/>' for x, y, r in
                      [(668, 30, 4), (690, 22, 2), (652, 48, 2.5), (82, 236, 3), (64, 246, 1.8), (704, 40, 1.5)])
     seal_x, seal_y = sx + sw - 52, sy + sh / 2
@@ -229,7 +245,7 @@ def banner():
   <circle cx="{seal_x}" cy="{seal_y}" r="27" fill="{BLUE}"/>
   <circle cx="{seal_x}" cy="{seal_y}" r="21" fill="none" stroke="{PAPER}" stroke-opacity=".7" stroke-width="1.5"/>
   <g class="ring"><circle cx="{seal_x}" cy="{seal_y}" r="34" fill="none" stroke="{BLUE}" stroke-width="1.5" stroke-dasharray="3 6"/></g>
-  <polygon points="{seal_x},{seal_y - 11} {seal_x + 11},{seal_y} {seal_x},{seal_y + 11} {seal_x - 11},{seal_y}" fill="{PAPER}"/>
+  <g transform="translate({seal_x},{seal_y}) scale(.85)">{skull("#688aaa")}</g>
   <g transform="translate(0,{seal_y + size * 0.3:.1f})">{"".join(letters)}</g>
 </g></g>
 <g fill="{BLUE_L}" fill-opacity=".6">{"".join(bars)}</g>
@@ -262,19 +278,24 @@ def button(label, value):
     return svg(W, H, body, f"{label}: {value}")
 
 
-def header(word):
+def header(word, num):
     W, H = 1000, 56
-    pw = len(word) * 22 * 0.75 + 70
-    ticks = "".join(f'<path d="M{x} 30V{34 if x % 100 else 38}"/>' for x in range(int(pw) + 40, 900, 20))
+    pw = len(word) * 22 * 0.75 + 110
+    ticks = "".join(f'<path d="M{x} 30V{34 if x % 100 else 38}"/>' for x in range(int(pw) + 40, 820, 20))
+    defs = (f'<pattern id="hz" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+            f'<rect width="5" height="10" fill="{GOLD}"/></pattern>')
     body = f'''<path d="M4 46 C{pw * .4} 40 {pw * .8} 30 {pw + 40} 14 L{pw + 44} 22 C{pw * .8} 38 {pw * .4} 48 8 54 Z" fill="{RED}"/>
 <polygon points="0,6 {pw},6 {pw + 14},20 {pw},40 0,40" fill="{DARK}"/>
-<rect x="0" y="6" width="5" height="34" fill="{BLUE}"/>
-<text x="22" y="31" font-family="{SERIF}" font-size="22" fill="{PAPER}" letter-spacing="4">{esc(word)}</text>
-<path d="M{pw + 24} 30H1000" stroke="{BLUE}" stroke-opacity=".6"/>
+<polygon points="0,6 48,6 40,40 0,40" fill="{GOLD}"/>
+<text x="21" y="30" text-anchor="middle" font-family="{SERIF}" font-size="17" font-weight="700" fill="{DARK}">{num}</text>
+<path d="M{pw - 8} 10L{pw + 6} 20L{pw - 8} 36" fill="none" stroke="{GOLD}" stroke-opacity=".6"/>
+<text x="62" y="31" font-family="{SERIF}" font-size="22" fill="{PAPER}" letter-spacing="4">{esc(word)}</text>
+<rect x="836" y="26" width="70" height="8" fill="url(#hz)" opacity=".8"/>
+<path d="M{pw + 24} 30H826M916 30H1000" stroke="{BLUE}" stroke-opacity=".6"/>
 <g stroke="{BLUE}" stroke-opacity=".6">{ticks}</g>
 <rect x="920" y="20" width="18" height="5" fill="{BLUE}" fill-opacity=".7"/><rect x="942" y="20" width="18" height="5" fill="{BLUE}" fill-opacity=".4"/>
 <rect x="964" y="20" width="18" height="5" fill="{RED}"/>'''
-    return svg(W, H, body, word.title())
+    return svg(W, H, body, word.title(), defs=defs)
 
 
 def about():
@@ -316,8 +337,8 @@ def skills():
 
 
 def project(p, idx):
-    W, pad = 1000, 44
-    desc = wrap(p["desc"], 108)
+    W, pad = 1000, 60
+    desc = wrap(p["desc"], 104)
     part = wrap(p.get("part", ""), 98) if p.get("part") else []
     y = 102
     body = []
@@ -347,7 +368,11 @@ def project(p, idx):
             f'<text x="{pad}" y="{70}" font-family="{MONO}" font-size="13" fill="{BLUE}">{esc(p["sub"])}</text>'
             f'<text x="{W - 40}" y="{H - 18}" text-anchor="end" font-family="{TYPE}" font-size="13" font-weight="700" fill="{PAPER3}">No. {idx:02d}</text>')
     label = f'{p["title"]}. {p["sub"]}. {p["desc"]} {("My part: " + p["part"]) if p.get("part") else ""} Stack: {", ".join(p["tags"])}.'
-    return svg(W, H, paper(4, 6, W - 8, H - 14) + head + corner + "".join(body) + slash_mark(W - 150, H - 30), label)
+    spine = (f'<polygon points="4,6 26,6 26,{H - 8} 14,{H - 8} 4,{H - 18}" fill="{DARK}"/>'
+             f'<polygon points="15,20 20,26 15,32 10,26" fill="{GOLD}"/>'
+             f'<polygon points="15,{H - 34} 20,{H - 28} 15,{H - 22} 10,{H - 28}" fill="{GOLD}"/>'
+             f'<path d="M15 40V{H - 42}" stroke="{GOLD}" stroke-opacity=".35" stroke-dasharray="2 5"/>')
+    return svg(W, H, paper(4, 6, W - 8, H - 14) + spine + head + corner + "".join(body) + slash_mark(W - 150, H - 30), label)
 
 
 def footer():
@@ -359,10 +384,12 @@ def footer():
     return svg(W, H, body, f"{QUOTE} {NOTE}")
 
 
+ROMAN = {"ACTIVITY": "I", "ABOUT": "II", "SKILLS": "III", "PROJECTS": "IV", "EARLIER WORK": "V"}
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     jobs = [("banner", banner), ("scramble", subtitle), ("about", about), ("skills", skills), ("footer", footer)]
-    jobs += [(f"hdr-{w.lower().replace(' ', '-')}", lambda w=w: header(w)) for w in ["ABOUT", "SKILLS", "PROJECTS", "EARLIER WORK", "ACTIVITY"]]
+    jobs += [(f"hdr-{w.lower().replace(' ', '-')}", lambda w=w: header(w, ROMAN[w])) for w in ["ACTIVITY", "ABOUT", "SKILLS", "PROJECTS", "EARLIER WORK"]]
     jobs += [(f, lambda l=l, v=v: button(l, v)) for f, l, v in CONTACT]
     jobs += [(p["file"], lambda p=p, i=i: project(p, i)) for i, p in enumerate(PROJECTS + EARLIER, 1)]
     for name, fn in jobs:

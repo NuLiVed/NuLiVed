@@ -5,14 +5,17 @@
   <feComposite in2="SourceGraphic" operator="in"/></filter>
 <filter id="shadow" x="-5%" y="-10%" width="110%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".35"/></filter>
 <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
-  <path d="M20 0H0V20" fill="none" stroke="#8fb0cc" stroke-opacity=".06"/></pattern></defs>
+  <path d="M20 0H0V20" fill="none" stroke="#8fb0cc" stroke-opacity=".06"/></pattern><pattern id="hz" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="10" fill="#c9a227"/></pattern></defs>
 <style></style>
-<path d="M4 46 C80.80000000000001 40 161.60000000000002 30 242.0 14 L246.0 22 C161.60000000000002 38 80.80000000000001 48 8 54 Z" fill="#b3001b"/>
-<polygon points="0,6 202.0,6 216.0,20 202.0,40 0,40" fill="#1c1e24"/>
-<rect x="0" y="6" width="5" height="34" fill="#5d7f9e"/>
-<text x="22" y="31" font-family="Georgia,'Times New Roman',serif" font-size="22" fill="#ebe6da" letter-spacing="4">PROJECTS</text>
-<path d="M226.0 30H1000" stroke="#5d7f9e" stroke-opacity=".6"/>
-<g stroke="#5d7f9e" stroke-opacity=".6"><path d="M242 30V34"/><path d="M262 30V34"/><path d="M282 30V34"/><path d="M302 30V34"/><path d="M322 30V34"/><path d="M342 30V34"/><path d="M362 30V34"/><path d="M382 30V34"/><path d="M402 30V34"/><path d="M422 30V34"/><path d="M442 30V34"/><path d="M462 30V34"/><path d="M482 30V34"/><path d="M502 30V34"/><path d="M522 30V34"/><path d="M542 30V34"/><path d="M562 30V34"/><path d="M582 30V34"/><path d="M602 30V34"/><path d="M622 30V34"/><path d="M642 30V34"/><path d="M662 30V34"/><path d="M682 30V34"/><path d="M702 30V34"/><path d="M722 30V34"/><path d="M742 30V34"/><path d="M762 30V34"/><path d="M782 30V34"/><path d="M802 30V34"/><path d="M822 30V34"/><path d="M842 30V34"/><path d="M862 30V34"/><path d="M882 30V34"/></g>
+<path d="M4 46 C96.80000000000001 40 193.60000000000002 30 282.0 14 L286.0 22 C193.60000000000002 38 96.80000000000001 48 8 54 Z" fill="#b3001b"/>
+<polygon points="0,6 242.0,6 256.0,20 242.0,40 0,40" fill="#1c1e24"/>
+<polygon points="0,6 48,6 40,40 0,40" fill="#c9a227"/>
+<text x="21" y="30" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="17" font-weight="700" fill="#1c1e24">IV</text>
+<path d="M234.0 10L248.0 20L234.0 36" fill="none" stroke="#c9a227" stroke-opacity=".6"/>
+<text x="62" y="31" font-family="Georgia,'Times New Roman',serif" font-size="22" fill="#ebe6da" letter-spacing="4">PROJECTS</text>
+<rect x="836" y="26" width="70" height="8" fill="url(#hz)" opacity=".8"/>
+<path d="M266.0 30H826M916 30H1000" stroke="#5d7f9e" stroke-opacity=".6"/>
+<g stroke="#5d7f9e" stroke-opacity=".6"><path d="M282 30V34"/><path d="M302 30V34"/><path d="M322 30V34"/><path d="M342 30V34"/><path d="M362 30V34"/><path d="M382 30V34"/><path d="M402 30V34"/><path d="M422 30V34"/><path d="M442 30V34"/><path d="M462 30V34"/><path d="M482 30V34"/><path d="M502 30V34"/><path d="M522 30V34"/><path d="M542 30V34"/><path d="M562 30V34"/><path d="M582 30V34"/><path d="M602 30V34"/><path d="M622 30V34"/><path d="M642 30V34"/><path d="M662 30V34"/><path d="M682 30V34"/><path d="M702 30V34"/><path d="M722 30V34"/><path d="M742 30V34"/><path d="M762 30V34"/><path d="M782 30V34"/><path d="M802 30V34"/></g>
 <rect x="920" y="20" width="18" height="5" fill="#5d7f9e" fill-opacity=".7"/><rect x="942" y="20" width="18" height="5" fill="#5d7f9e" fill-opacity=".4"/>
 <rect x="964" y="20" width="18" height="5" fill="#b3001b"/>
 </svg>

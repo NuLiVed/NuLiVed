@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="Caster Jarette Orticio" />
+<img src="assets/banner.svg" width="100%" alt="Caster Orticio" />
 
 <img src="assets/scramble.svg" width="100%" alt="ESP32 > Raspberry Pi > Cloud > App. I build the circuit, the model and the app. Embedded / Edge AI / Full-Stack." />
 
@@ -14,7 +14,7 @@
 <img src="assets/activity.svg" width="100%" alt="Contribution activity over the last year" />
 
 <img src="assets/hdr-about.svg" width="100%" alt="About" />
-<img src="assets/about.svg" width="100%" alt="Name: Caster Jarette Orticio (NuLi). Studying: Computer Engineering, aiming for embedded systems. What I build: firmware, edge AI, backend, mobile and desktop apps. Focus: cyber-physical and IoT systems. Location: Antipolo / Pasig City, Philippines." />
+<img src="assets/about.svg" width="100%" alt="Name: Caster Orticio (NuLi). Studying: Computer Engineering, aiming for embedded systems. What I build: firmware, edge AI, backend, mobile and desktop apps. Focus: cyber-physical and IoT systems." />
 
 <img src="assets/hdr-skills.svg" width="100%" alt="Skills" />
 <img src="assets/skills.svg" width="100%" alt="Hardware and firmware: C, C++, Arduino, ESP32, Raspberry Pi 5, Linux/systemd. Vision and edge AI: Python, OpenCV, YOLO, ONNX, Roboflow. Backend: FastAPI, ASP.NET Core, EF Core, SignalR, Identity, Rust. Data: PostgreSQL, SQL Server, SQLite. Frontend and apps: TypeScript, JavaScript, React Native, Expo, Tkinter. Ops: Git, GitHub Actions, Docker, Nginx, DigitalOcean, Tailscale." />

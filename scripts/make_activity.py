@@ -62,8 +62,9 @@ def level(count, peak):
 
 def stat(x, value, label):
     w = 200
-    return (f'<rect x="{x}" y="34" width="{w}" height="58" fill="{PAPER}"/>'
-            f'<rect x="{x}" y="34" width="{w}" height="5" fill="{BLUE}"/>'
+    pts = f"{x},34 {x + w - 14},34 {x + w},48 {x + w},92 {x + 8},92 {x},84"
+    return (f'<polygon points="{pts}" fill="{PAPER}"/>'
+            f'<polygon points="{x},34 {x + w - 14},34 {x + w - 9},39 {x},39" fill="{BLUE}"/>'
             f'<text x="{x + 16}" y="74" font-family="{TYPE}" font-size="26" font-weight="700" fill="{DARK}">{value}</text>'
             f'<text x="{x + w - 14}" y="74" text-anchor="end" font-family="{MONO}" font-size="11" font-weight="700" fill="{BLUE}" letter-spacing="1.5">{label}</text>')
 
