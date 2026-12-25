@@ -35,14 +35,11 @@ SKILLS = [
 ]
 PROJECTS = [
     dict(file="proj-autoprint", title="AutoPrint", private=True,
-         sub="3D printer monitoring and recovery · team project",
-         desc="A Raspberry Pi 5 coordinates a Klipper printer through Moonraker. It tracks job state, "
-              "telemetry and camera evidence, makes the safety calls, and stops when unsure. Operators use "
-              "an ASP.NET Core dashboard with login and live SignalR updates, Windows workers run "
-              "vision-model checks and slicing, and job history lives in PostgreSQL.",
-         part="Pi service: bed-clearance checks before a print is released, cooldown sampling and idle "
-              "detection. Dashboard features with regression tests, and CI scripts.",
-         tags=["Raspberry Pi 5", "Python", "FastAPI", "ASP.NET Core", "SignalR", "PostgreSQL", "GitHub Actions"]),
+         sub="3D printer monitoring · team project",
+         desc="A Raspberry Pi 5 system that watches a 3D printer through cameras and sensor data and "
+              "steps in when a print goes wrong, with a web dashboard for the people running it.",
+         part="Worked on the Raspberry Pi service and the web dashboard, including tests and CI.",
+         tags=["Raspberry Pi 5", "Python", "ASP.NET Core"]),
     dict(file="proj-shelvy", title="Shelvy", url="https://github.com/NuLiVed/my-expo-app",
          sub="Thesis · bread freshness control with vision-based mold detection",
          desc="ESP32 sensor and relay nodes watch and control storage conditions. A Raspberry Pi 5 runs a "
@@ -77,7 +74,7 @@ EARLIER = [
 ]
 QUOTE = "Building the future, one sensor and one line of code at a time."
 NOTE = "Also contributing to private team projects in web development and Rust tooling."
-CONTACT = [("btn-email", "EMAIL", "caster.orticio@gmail.com"), ("btn-case", "CASE STUDY", "DALLOH")]
+CONTACT = [("btn-email", "EMAIL", "caster.orticio@gmail.com")]
 
 # ── PALETTE / TYPE ─────────────────────────────────────────────────────────
 INK = "#0d1117"      # matches GitHub's dark background
@@ -193,29 +190,6 @@ def scramble_css(T, fd, hold, glyph_fill, final_fill, font, size):
 
 
 # ── PANELS ─────────────────────────────────────────────────────────────────
-def x_emblem():
-    """Original nod to Crossbone-style mobile suits: four X-thruster fins around a
-    hex plate carrying a skull and crossbones (the classic pirate mark).
-    Drawn at 0,0; place it with transform/use."""
-    fin = "-7,-15 7,-15 5,-50 0,-57 -5,-50"
-    fins = "".join(
-        f'<g transform="rotate({a})"><polygon points="{fin}" fill="#262b36" stroke="{BLUE_L}" stroke-opacity=".7"/>'
-        f'<path d="M0 -20V-46" stroke="{BLUE_L}" stroke-opacity=".35"/>'
-        f'<rect class="tip" x="-3" y="-57" width="6" height="5" fill="{RED}"/></g>' for a in (45, 135, 225, 315))
-    bones = "".join(
-        f'<g transform="rotate({a})"><path d="M-15 0H15" stroke="{PAPER}" stroke-width="4" stroke-linecap="round"/>'
-        f'<circle cx="-16" cy="-2" r="2.6" fill="{PAPER}"/><circle cx="-16" cy="2" r="2.6" fill="{PAPER}"/>'
-        f'<circle cx="16" cy="-2" r="2.6" fill="{PAPER}"/><circle cx="16" cy="2" r="2.6" fill="{PAPER}"/></g>' for a in (38, -38))
-    skull = (f'<circle cx="0" cy="-3" r="9" fill="{PAPER}"/><rect x="-5.5" y="2" width="11" height="7" rx="2" fill="{PAPER}"/>'
-             f'<circle cx="-3.6" cy="-3" r="2.5" fill="{DARK}"/><circle cx="3.6" cy="-3" r="2.5" fill="{DARK}"/>'
-             f'<polygon points="0,0.6 -1.3,3 1.3,3" fill="{DARK}"/>'
-             f'<path d="M-2.2 5.5V8.8M0 5.5V8.8M2.2 5.5V8.8" stroke="{DARK}" stroke-width=".9"/>')
-    hexagon = " ".join(f"{22 * c:.1f},{22 * s:.1f}" for c, s in
-                       [(0, -1), (.866, -.5), (.866, .5), (0, 1), (-.866, .5), (-.866, -.5)])
-    return (f'<g id="xb">{fins}<polygon points="{hexagon}" fill="{DARK}" stroke="{GOLD}" stroke-width="1.5"/>'
-            f'{bones}{skull}</g>')
-
-
 def banner():
     W, H = 1000, 260
     sx, sy, sw, sh = 110, 72, 700, 120
@@ -236,15 +210,7 @@ def banner():
            f"@keyframes spin{{to{{transform:rotate(360deg)}}}}"
            f".ring{{transform-origin:{seal_x}px {seal_y}px;animation:spin 30s linear infinite}}"
            f"@keyframes drift{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-3px)}}}}"
-           f".slip{{animation:drift 6s ease-in-out infinite}}"
-           # Ghost-style afterimages: translucent copies that flicker and trail off
-           f"@keyframes ghost{{0%,100%{{opacity:0;transform:translate(0,0)}}6%{{opacity:.55;transform:translate(-6px,2px)}}"
-           f"14%{{opacity:.25;transform:translate(-14px,4px)}}22%{{opacity:0;transform:translate(-20px,6px)}}}}"
-           f".gh1,.gh2{{opacity:0}}.gh1{{animation:ghost 7s ease-out infinite}}.gh2{{animation:ghost 7s ease-out 0.35s infinite}}"
-           f"@keyframes tip{{0%,100%{{opacity:.45}}50%{{opacity:1}}}}.tip{{animation:tip 1.6s ease-in-out infinite}}")
-    ex, ey = 912, 130
-    defs = (x_emblem() +
-            f'<filter id="ghostf"><feColorMatrix values="0 0 0 0 .56  0 0 0 0 .69  0 0 0 0 .8  0 0 0 1 0"/></filter>')
+           f".slip{{animation:drift 6s ease-in-out infinite}}")
     body = f'''<rect width="{W}" height="{H}" fill="{INK}"/><rect width="{W}" height="{H}" fill="url(#grid)"/>
 <g stroke="{BLUE_L}" stroke-opacity=".35">{ticks}</g>
 <path d="M40 238H330" stroke="{BLUE_L}" stroke-opacity=".3"/><path d="M40 244H220" stroke="{BLUE_L}" stroke-opacity=".18"/>
@@ -269,13 +235,8 @@ def banner():
 <g fill="{BLUE_L}" fill-opacity=".6">{"".join(bars)}</g>
 <g fill="{BLUE_L}"><rect x="858" y="40" width="22" height="6" fill-opacity=".7"/><rect x="884" y="40" width="22" height="6" fill-opacity=".45"/>
 <rect x="910" y="40" width="22" height="6" fill-opacity=".25"/><rect x="936" y="40" width="22" height="6" fill="{RED}"/></g>
-<path d="M858 56H958M858 62H930" stroke="{BLUE_L}" stroke-opacity=".3"/>
-<g transform="translate({ex},{ey}) scale(1.15)">
-  <use href="#xb" class="gh2" filter="url(#ghostf)"/>
-  <use href="#xb" class="gh1" filter="url(#ghostf)"/>
-  <use href="#xb"/>
-</g>'''
-    return svg(W, H, body, NAME.title(), defs=defs, css=css)
+<path d="M858 56H958M858 62H930" stroke="{BLUE_L}" stroke-opacity=".3"/>'''
+    return svg(W, H, body, NAME.title(), css=css)
 
 
 def subtitle():
